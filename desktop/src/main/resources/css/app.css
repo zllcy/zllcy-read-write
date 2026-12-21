@@ -1,0 +1,1021 @@
+/* ============================================================
+ * ZLLCY READ WRITE — 布局与控件样式
+ * 配色统一通过 light.css / dark.css 中的 -color-* 查找颜色提供。
+ * ============================================================ */
+
+/* ---------- 基础 ---------- */
+.root {
+    -fx-background-color: -color-bg;
+    -fx-font-size: 13px;
+}
+.app-root {
+    -fx-background-color: -color-bg;
+}
+.label {
+    -fx-text-fill: -color-text;
+}
+
+/* ---------- 图标 ---------- */
+.icon {
+    -fx-fill: -color-text-2;
+}
+
+/* ---------- 按钮 ---------- */
+.button {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-text-fill: -color-text;
+    -fx-padding: 5 14 5 14;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.button:hover {
+    -fx-background-color: -color-hover;
+    -fx-border-color: -color-border-strong;
+}
+.button:pressed {
+    -fx-background-color: -color-surface-alt;
+}
+.button:focused {
+    -fx-border-color: -color-accent;
+}
+.button:disabled {
+    -fx-opacity: 0.42;
+    -fx-cursor: default;
+}
+.button .icon {
+    -fx-fill: -color-text-2;
+}
+.button.primary,
+.button:default {
+    -fx-background-color: -color-accent;
+    -fx-border-color: -color-accent;
+    -fx-text-fill: -color-on-accent;
+}
+.button.primary:hover,
+.button:default:hover {
+    -fx-background-color: -color-accent-hover;
+    -fx-border-color: -color-accent-hover;
+}
+.button.primary:pressed,
+.button:default:pressed {
+    -fx-background-color: -color-accent-hover;
+    -fx-border-color: -color-accent-hover;
+}
+.button.primary .icon,
+.button:default .icon {
+    -fx-fill: -color-on-accent;
+}
+
+.button.small-button {
+    -fx-padding: 4 12 4 12;
+    -fx-font-size: 12px;
+}
+
+.button.icon-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 5 6 5 6;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+.button.icon-button:hover {
+    -fx-background-color: -color-hover;
+    -fx-border-color: transparent;
+}
+.button.icon-button:pressed {
+    -fx-background-color: -color-surface-alt;
+}
+.button.icon-button:focused {
+    -fx-border-color: transparent;
+}
+.button.icon-button .icon {
+    -fx-fill: -color-text-2;
+}
+.button.icon-button:hover .icon {
+    -fx-fill: -color-text;
+}
+
+.button.link-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 2 4 2 4;
+    -fx-text-fill: -color-accent;
+    -fx-font-size: 12px;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+.button.link-button:hover {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -color-accent-hover;
+    -fx-underline: true;
+}
+.button.link-button:focused {
+    -fx-border-color: transparent;
+}
+
+/* ---------- 文本输入框 ---------- */
+.text-input {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-text-fill: -color-text;
+    -fx-prompt-text-fill: -color-text-3;
+    -fx-highlight-fill: -color-selection;
+    -fx-highlight-text-fill: -color-text;
+    -fx-padding: 5 8 5 8;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.text-input:focused {
+    -fx-border-color: -color-accent;
+}
+.text-input.input-error,
+.text-input.input-error:focused {
+    -fx-border-color: -color-danger;
+}
+
+/* ---------- 滚动条 ---------- */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.scroll-bar:vertical {
+    -fx-pref-width: 11px;
+}
+.scroll-bar:horizontal {
+    -fx-pref-height: 11px;
+}
+.scroll-bar .track,
+.scroll-bar .track-background {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.scroll-bar .thumb {
+    -fx-background-color: -color-scroll-thumb;
+    -fx-background-insets: 2;
+    -fx-background-radius: 6;
+}
+.scroll-bar .thumb:hover,
+.scroll-bar .thumb:pressed {
+    -fx-background-color: -color-scroll-thumb-hover;
+}
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-pref-width: 0;
+    -fx-pref-height: 0;
+}
+.scroll-bar .increment-button:hover,
+.scroll-bar .decrement-button:hover {
+    -fx-background-color: transparent;
+}
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+/* ---------- 菜单栏与弹出菜单 ---------- */
+.top-area {
+    -fx-background-color: -color-surface;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.menu-bar {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 3 8 1 8;
+    -fx-spacing: 2;
+}
+.menu-bar .menu-button,
+.menu-bar .menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5;
+    -fx-border-color: transparent;
+    -fx-padding: 4 10 4 10;
+    -fx-cursor: hand;
+}
+.menu-bar .menu-button:hover,
+.menu-bar .menu-button:showing,
+.menu-bar .menu:hover,
+.menu-bar .menu:showing {
+    -fx-background-color: -color-hover;
+}
+.menu-bar .menu-button > .label,
+.menu-bar .menu > .label {
+    -fx-text-fill: -color-text;
+    -fx-font-size: 13px;
+}
+.menu-bar .menu-button .arrow,
+.menu-bar .menu .arrow {
+    -fx-background-color: -color-text-3;
+}
+
+.context-menu {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 5 0 5 0;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.22), 16, 0, 0, 5);
+}
+.menu-item {
+    -fx-padding: 5 14 5 12;
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+}
+.menu-item > .label {
+    -fx-text-fill: -color-text;
+}
+.menu-item:focused {
+    -fx-background-color: -color-accent-soft;
+    -fx-background-insets: 0 4 0 4;
+    -fx-background-radius: 4;
+}
+.menu-item:focused > .label {
+    -fx-text-fill: -color-text;
+}
+.menu-item:disabled {
+    -fx-cursor: default;
+}
+.menu-item:disabled > .label {
+    -fx-text-fill: -color-text-3;
+}
+.menu-item .accelerator-text {
+    -fx-text-fill: -color-text-3;
+}
+.menu-item:focused .accelerator-text {
+    -fx-text-fill: -color-text-2;
+}
+.menu-item:disabled .accelerator-text {
+    -fx-text-fill: -color-text-3;
+}
+.menu-item .arrow {
+    -fx-background-color: -color-text-3;
+}
+.separator-menu-item {
+    -fx-padding: 4 0 4 0;
+}
+.separator-menu-item .line {
+    -fx-border-color: -color-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-border-insets: 0;
+    -fx-padding: 0;
+}
+
+/* ---------- 工具提示 ---------- */
+.tooltip {
+    -fx-background-color: -color-tooltip-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+    -fx-text-fill: -color-tooltip-text;
+    -fx-font-size: 12px;
+    -fx-padding: 5 9 5 9;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 8, 0, 0, 2);
+}
+.tooltip .label {
+    -fx-text-fill: -color-tooltip-text;
+}
+.tooltip .text {
+    -fx-fill: -color-tooltip-text;
+}
+
+/* ---------- 工具栏 ---------- */
+.main-toolbar {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+    -fx-padding: 5 8 6 8;
+    -fx-spacing: 2;
+}
+.main-toolbar .separator {
+    -fx-padding: 0 6 0 6;
+}
+.main-toolbar .separator:vertical .line {
+    -fx-border-color: transparent transparent transparent -color-border;
+    -fx-border-width: 0 0 0 1;
+    -fx-border-insets: 3 0 3 0;
+}
+.main-toolbar .tool-bar-overflow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 4 6 4 6;
+}
+.main-toolbar .tool-bar-overflow-button .arrow {
+    -fx-background-color: -color-text-2;
+}
+.button.tool-button {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 6 8 6 8;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+.button.tool-button:hover {
+    -fx-background-color: -color-hover;
+    -fx-border-color: transparent;
+}
+.button.tool-button:pressed {
+    -fx-background-color: -color-surface-alt;
+}
+.button.tool-button:focused {
+    -fx-border-color: transparent;
+}
+.button.tool-button .icon {
+    -fx-fill: -color-text-2;
+}
+.button.tool-button:hover .icon {
+    -fx-fill: -color-text;
+}
+.button.tool-button.active {
+    -fx-background-color: -color-accent-soft;
+}
+.button.tool-button.active:hover {
+    -fx-background-color: -color-accent-soft;
+}
+.button.tool-button.active .icon {
+    -fx-fill: -color-accent;
+}
+
+/* ---------- Markdown 格式工具栏 ---------- */
+.markdown-toolbar {
+    -fx-background-color: -color-surface-alt;
+    -fx-border-color: -color-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 4 8 4 8;
+    -fx-spacing: 1;
+}
+.markdown-toolbar .separator {
+    -fx-padding: 0 5 0 5;
+}
+.markdown-toolbar .separator:vertical .line {
+    -fx-border-color: transparent transparent transparent -color-border;
+    -fx-border-width: 0 0 0 1;
+    -fx-border-insets: 3 0 3 0;
+}
+.markdown-toolbar .tool-bar-overflow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 4 6 4 6;
+}
+.markdown-toolbar .tool-bar-overflow-button .arrow {
+    -fx-background-color: -color-text-2;
+}
+.markdown-toolbar .button.tool-button {
+    -fx-padding: 5 6 5 6;
+    -fx-min-height: 28;
+    -fx-text-fill: -color-text-2;
+}
+.markdown-toolbar .button.tool-button:hover {
+    -fx-text-fill: -color-text;
+}
+.markdown-toolbar .button.tool-button.md-heading-button {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 5 4 5;
+    -fx-min-width: 30;
+}
+.markdown-toolbar .button.tool-button.md-view-mode-button {
+    -fx-font-size: 12px;
+    -fx-padding: 4 9 4 9;
+    -fx-min-height: 28;
+}
+.markdown-toolbar .button.tool-button.md-view-mode-button.active {
+    -fx-background-color: -color-accent-soft;
+    -fx-text-fill: -color-accent;
+}
+.markdown-toolbar .button.tool-button.md-view-mode-button.active:hover {
+    -fx-background-color: -color-accent-soft;
+    -fx-text-fill: -color-accent;
+}
+.markdown-toolbar .button.tool-button:disabled {
+    -fx-opacity: 0.4;
+}
+
+/* ---------- 编辑区与标签页 ---------- */
+.editor-area {
+    -fx-background-color: -color-editor-bg;
+}
+.content-stack {
+    -fx-background-color: -color-bg;
+}
+.editor-tabs {
+    -fx-background-color: -color-editor-bg;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-tab-min-height: 32px;
+    -fx-tab-max-height: 32px;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.editor-tabs > .tab-header-area {
+    -fx-padding: 6 8 0 8;
+    -fx-background-color: transparent;
+}
+.editor-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: -color-tabbar-bg;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+.editor-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7 7 0 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 2 0 0 0;
+    -fx-border-radius: 7 7 0 0;
+    -fx-padding: 5 6 5 12;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.editor-tabs > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: -color-hover;
+}
+.editor-tabs > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -color-editor-bg;
+    -fx-border-color: -color-accent transparent transparent transparent;
+}
+.editor-tabs > .tab-header-area > .headers-region > .tab:selected:hover {
+    -fx-background-color: -color-editor-bg;
+}
+.editor-tabs .tab-label {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 13px;
+    -fx-padding: 0 4 0 0;
+}
+.editor-tabs .tab:hover .tab-label {
+    -fx-text-fill: -color-text;
+}
+.editor-tabs .tab:selected .tab-label {
+    -fx-text-fill: -color-text;
+}
+.editor-tabs .tab .focus-indicator {
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+}
+.editor-tabs .tab-close-button {
+    -fx-background-color: -color-text-3;
+    -fx-background-insets: 0;
+    -fx-effect: null;
+    -fx-cursor: hand;
+}
+.editor-tabs .tab-close-button:hover {
+    -fx-background-color: -color-danger;
+}
+.editor-tabs > .tab-content-area {
+    -fx-background-color: -color-editor-bg;
+    -fx-padding: 0;
+}
+.editor-tabs .control-buttons-tab {
+    -fx-background-color: transparent;
+    -fx-padding: 0 4 0 4;
+}
+.editor-tabs .control-buttons-tab .tab-down-button {
+    -fx-padding: 6;
+    -fx-background-color: transparent;
+}
+.editor-tabs .control-buttons-tab .tab-down-button .arrow {
+    -fx-background-color: -color-text-2;
+}
+
+/* ---------- 编辑器 ---------- */
+.editor-view {
+    -fx-background-color: -color-editor-bg;
+}
+.editor-scroll {
+    -fx-background-color: -color-editor-bg;
+}
+.editor-scroll .viewport {
+    -fx-background-color: -color-editor-bg;
+}
+.code-area {
+    -fx-background-color: -color-editor-bg;
+    -fx-padding: 6 0 6 0;
+}
+.code-area .text {
+    -fx-fill: -color-text;
+}
+.code-area .caret {
+    -fx-stroke: -color-accent;
+    -fx-stroke-width: 1.5;
+}
+.code-area .selection {
+    -fx-fill: -color-selection;
+}
+.code-area .lineno {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-3;
+    -fx-padding: 0 14 0 10;
+}
+
+/* ---------- 查找替换栏 ---------- */
+.find-bar {
+    -fx-background-color: -color-surface;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.toggle-button.find-toggle {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-padding: 4 8 4 8;
+    -fx-font-size: 12px;
+    -fx-min-width: 30;
+    -fx-text-fill: -color-text-2;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.toggle-button.find-toggle:hover {
+    -fx-background-color: -color-hover;
+    -fx-border-color: transparent;
+}
+.toggle-button.find-toggle:selected {
+    -fx-background-color: -color-accent-soft;
+    -fx-text-fill: -color-accent;
+    -fx-border-color: transparent;
+}
+.toggle-button.find-toggle:selected:hover {
+    -fx-background-color: -color-accent-soft;
+}
+.toggle-button.find-toggle:focused {
+    -fx-border-color: transparent;
+}
+.find-counter {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 12px;
+    -fx-padding: 0 4 0 4;
+}
+.find-counter.error-text {
+    -fx-text-fill: -color-danger;
+}
+
+/* ---------- 欢迎页 ---------- */
+.welcome {
+    -fx-background-color: -color-bg;
+}
+.welcome-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+.welcome-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+.welcome-scroll > .corner {
+    -fx-background-color: transparent;
+}
+.welcome-card {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 16;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 16;
+    -fx-padding: 30 36 24 36;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.10), 24, 0, 0, 8);
+}
+.welcome-logo {
+    -fx-background-color: transparent;
+    -fx-min-width: 76;
+    -fx-min-height: 76;
+    -fx-max-width: 76;
+    -fx-max-height: 76;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.28), 16, 0, 0, 6);
+}
+.welcome-title {
+    -fx-text-fill: -color-text;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-padding: 14 0 0 0;
+}
+.welcome-subtitle {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 13.5px;
+    -fx-padding: 6 0 0 0;
+}
+.welcome-badge {
+    -fx-text-fill: -color-accent;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-color: -color-accent-soft;
+    -fx-background-radius: 20;
+    -fx-padding: 3 12 3 12;
+}
+.welcome-actions .button {
+    -fx-padding: 8 16 8 16;
+    -fx-min-width: 128;
+    -fx-font-size: 13px;
+}
+.welcome-actions .button .icon {
+    -fx-fill: -color-text-2;
+}
+.welcome-actions .button.primary .icon {
+    -fx-fill: -color-on-accent;
+}
+.section-title {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+.welcome-empty {
+    -fx-text-fill: -color-text-3;
+    -fx-font-size: 12.5px;
+    -fx-padding: 16 0 16 0;
+}
+.button.recent-item {
+    -fx-background-color: transparent;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+}
+.button.recent-item:hover {
+    -fx-background-color: -color-hover;
+    -fx-border-color: -color-border-strong;
+}
+.button.recent-item:focused {
+    -fx-border-color: -color-accent;
+}
+.recent-name {
+    -fx-text-fill: -color-text;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+.recent-path {
+    -fx-text-fill: -color-text-3;
+    -fx-font-size: 11.5px;
+}
+.welcome-hint {
+    -fx-text-fill: -color-text-3;
+    -fx-font-size: 11.5px;
+}
+
+/* ---------- 侧边栏 ---------- */
+.file-sidebar {
+    -fx-background-color: -color-sidebar-bg;
+    -fx-border-color: transparent;
+}
+.sidebar-header {
+    -fx-padding: 9 8 8 14;
+    -fx-border-color: transparent transparent -color-border transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.sidebar-title {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+}
+.sidebar-empty-icon .icon {
+    -fx-fill: -color-text-3;
+}
+.sidebar-empty-text {
+    -fx-text-fill: -color-text-3;
+    -fx-font-size: 12.5px;
+}
+.folder-tree {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 5 3 8 3;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.folder-tree .virtual-flow,
+.folder-tree .virtual-flow .clipped-container,
+.folder-tree .virtual-flow .clipped-container .sheet {
+    -fx-background-color: transparent;
+}
+.folder-tree .tree-cell {
+    -fx-background-color: transparent;
+    -fx-background-radius: 5;
+    -fx-border-color: transparent;
+    -fx-text-fill: -color-text;
+    -fx-padding: 4 8 4 2;
+}
+.folder-tree .tree-cell:empty {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+.folder-tree .tree-cell:filled:hover {
+    -fx-background-color: -color-hover;
+}
+.folder-tree .tree-cell:filled:selected {
+    -fx-background-color: -color-accent-soft;
+}
+.folder-tree .tree-cell:filled:selected:hover {
+    -fx-background-color: -color-accent-soft;
+}
+.folder-tree .tree-cell > .tree-disclosure-node > .arrow {
+    -fx-background-color: -color-text-3;
+}
+.folder-tree .tree-cell:selected > .tree-disclosure-node > .arrow {
+    -fx-background-color: -color-text-2;
+}
+.tree-label {
+    -fx-text-fill: -color-text;
+    -fx-font-size: 13px;
+}
+.tree-icon-folder .icon {
+    -fx-fill: -color-folder;
+}
+.tree-icon-file .icon {
+    -fx-fill: -color-text-3;
+}
+
+/* ---------- 状态栏 ---------- */
+.status-bar {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-min-height: 28px;
+    -fx-pref-height: 28px;
+}
+.status-label {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 12px;
+    -fx-padding: 0 8 0 8;
+}
+.status-path {
+    -fx-text-fill: -color-text-3;
+    -fx-padding: 0 8 0 0;
+}
+.status-bar .status-label.status-ok {
+    -fx-text-fill: -color-success;
+}
+.status-bar .status-label.error-text {
+    -fx-text-fill: -color-danger;
+}
+.error-text {
+    -fx-text-fill: -color-danger;
+}
+.status-ok {
+    -fx-text-fill: -color-success;
+}
+.menu-button.status-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: transparent;
+    -fx-padding: 2 4 2 8;
+    -fx-cursor: hand;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+.menu-button.status-button:hover,
+.menu-button.status-button:showing {
+    -fx-background-color: -color-hover;
+    -fx-border-color: transparent;
+}
+.menu-button.status-button:focused {
+    -fx-border-color: transparent;
+}
+.menu-button.status-button > .label {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 12px;
+    -fx-padding: 0 4 0 0;
+}
+.menu-button.status-button > .arrow-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.menu-button.status-button > .arrow-button > .arrow {
+    -fx-background-color: -color-text-3;
+    -fx-padding: 2.2 3.5 2.2 3.5;
+}
+
+/* ---------- 分隔面板 ---------- */
+.center-split {
+    -fx-background-color: -color-bg;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.center-split > .split-pane-divider {
+    -fx-background-color: -color-border;
+    -fx-background-insets: 0;
+    -fx-padding: 0 0.5 0 0.5;
+}
+.center-split > .split-pane-divider:hover {
+    -fx-background-color: -color-accent;
+}
+
+/* ---------- 对话框 ---------- */
+.app-dialog {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-padding: 20 22 16 22;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+}
+.app-dialog > .content {
+    -fx-padding: 0;
+}
+.app-dialog > .button-bar > .container {
+    -fx-padding: 16 0 0 0;
+}
+.app-dialog .button {
+    -fx-min-width: 76px;
+}
+.app-dialog .dialog-header {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text;
+}
+.app-dialog .dialog-message {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-text-2;
+}
+.app-dialog .dialog-message-error {
+    -fx-text-fill: -color-danger;
+}
+.app-dialog .assoc-grid {
+    -fx-background-color: -color-bg;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-border;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 12 14 12 14;
+}
+
+
+/* ---------- Markdown 预览 ---------- */
+.editor-container {
+    -fx-background-color: -color-editor-bg;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.editor-container > .split-pane-divider {
+    -fx-background-color: -color-border;
+    -fx-background-insets: 0;
+    -fx-padding: 0 0.5 0 0.5;
+}
+.editor-container > .split-pane-divider:hover {
+    -fx-background-color: -color-accent;
+}
+.markdown-preview-pane {
+    -fx-background-color: -color-editor-bg;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.markdown-preview-pane > .viewport {
+    -fx-background-color: -color-editor-bg;
+}
+.markdown-preview-pane .corner {
+    -fx-background-color: -color-editor-bg;
+}
+.markdown-preview {
+    -fx-background-color: -color-editor-bg;
+    -fx-padding: 24 32 40 32;
+    -fx-spacing: 12;
+}
+.markdown-preview .md-paragraph {
+    -fx-line-spacing: 4;
+}
+.markdown-preview .md-heading-block {
+    -fx-padding: 10 0 2 0;
+}
+.markdown-preview .md-text {
+    -fx-fill: -color-text;
+    -fx-font-size: 14px;
+}
+.markdown-preview .md-h1 {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-fill: -color-text;
+}
+.markdown-preview .md-h2 {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-fill: -color-text;
+}
+.markdown-preview .md-h3 {
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+    -fx-fill: -color-text;
+}
+.markdown-preview .md-h4 {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-fill: -color-text;
+}
+.markdown-preview .md-h5 {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-fill: -color-text;
+}
+.markdown-preview .md-h6 {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-fill: -color-text-2;
+}
+.markdown-preview .md-bold {
+    -fx-font-weight: bold;
+}
+.markdown-preview .md-italic {
+    -fx-font-style: italic;
+}
+.markdown-preview .md-code-inline {
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+    -fx-fill: -color-md-inline-code;
+}
+.markdown-preview .md-link,
+.markdown-preview .md-image {
+    -fx-fill: -color-md-link;
+}
+.markdown-preview .md-code-wrap {
+    -fx-spacing: 4;
+}
+.markdown-preview .md-code-lang {
+    -fx-text-fill: -color-text-3;
+    -fx-font-size: 11px;
+    -fx-padding: 0 0 0 4;
+}
+.markdown-preview .md-code-block {
+    -fx-background-color: -color-md-code-bg;
+    -fx-background-radius: 6;
+    -fx-padding: 10 12 10 12;
+    -fx-text-fill: -color-md-code-text;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+}
+.markdown-preview .md-blockquote {
+    -fx-border-color: transparent transparent transparent -color-border-strong;
+    -fx-border-width: 0 0 0 3;
+    -fx-padding: 2 0 2 14;
+    -fx-spacing: 8;
+}
+.markdown-preview .md-blockquote .md-text {
+    -fx-fill: -color-md-quote;
+}
+.markdown-preview .md-list {
+    -fx-spacing: 4;
+    -fx-padding: 0 0 0 4;
+}
+.markdown-preview .md-list .md-list {
+    -fx-padding: 4 0 0 0;
+}
+.markdown-preview .md-list-item {
+    -fx-spacing: 4;
+}
+.markdown-preview .md-list-marker {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 14px;
+    -fx-padding: 1 4 0 0;
+}
+.markdown-preview .md-task-marker {
+    -fx-text-fill: -color-accent;
+}
+.markdown-preview .md-list-item-content {
+    -fx-spacing: 6;
+}
+.markdown-preview .md-hr-block {
+    -fx-background-color: -color-md-hr;
+    -fx-min-height: 2px;
+    -fx-pref-height: 2px;
+    -fx-max-height: 2px;
+}
+.markdown-preview .md-table {
+    -fx-border-color: -color-md-table-border;
+    -fx-border-width: 1;
+    -fx-background-color: -color-surface;
+}
+.markdown-preview .md-table-cell {
+    -fx-border-color: transparent -color-md-table-border -color-md-table-border transparent;
+    -fx-border-width: 0 1 1 0;
+    -fx-padding: 6 10 6 10;
+}
+.markdown-preview .md-table-head-cell {
+    -fx-background-color: -color-md-table-head;
+}
+.markdown-preview .md-table-head-cell .md-text {
+    -fx-font-weight: bold;
+}
+.markdown-preview .md-image-view {
+    -fx-padding: 4 0 4 0;
+}
+.markdown-preview .md-empty {
+    -fx-text-fill: -color-text-3;
+    -fx-font-size: 14px;
+    -fx-padding: 8 0 0 0;
+}

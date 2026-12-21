@@ -1,0 +1,40 @@
+{
+  "name": "zllcy-read-write",
+  "version": "0.1.0",
+  "description": "轻量、快速的本地文本编辑器",
+  "editor": {
+    "fontFamily": "Cascadia Mono",
+    "fontSize": 14,
+    "wordWrap": false,
+    "lineNumbers": true,
+    "theme": "light"
+  },
+  "supportedFiles": [
+    {
+      "extension": ".txt",
+      "language": "纯文本",
+      "highlight": false
+    },
+    {
+      "extension": ".json",
+      "language": "JSON",
+      "highlight": true,
+      "tools": ["格式化", "压缩", "校验"]
+    },
+    {
+      "extension": ".log",
+      "language": "日志",
+      "highlight": true,
+      "levels": ["TRACE", "DEBUG", "INFO", "WARN", "ERROR"]
+    }
+  ],
+  "roadmap": {
+    "markdown": "计划中",
+    "plugins": null,
+    "stats": {
+      "stars": 0,
+      "downloads": 1.5e3,
+      "active": true
+    }
+  }
+}

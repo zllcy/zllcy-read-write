@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="bg" x1="24" y1="14" x2="232" y2="242" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4F8FFB"/>
+      <stop offset="0.55" stop-color="#2563EB"/>
+      <stop offset="1" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="pageLeft" x1="48" y1="66" x2="128" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#EAF2FF"/>
+    </linearGradient>
+    <linearGradient id="pageRight" x1="128" y1="66" x2="208" y2="208" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4F8FF"/>
+      <stop offset="1" stop-color="#DCE9FF"/>
+    </linearGradient>
+    <linearGradient id="pencil" x1="0" y1="-14" x2="0" y2="14" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDE047"/>
+      <stop offset="0.55" stop-color="#FBBF24"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="bookShadow" x="-25%" y="-25%" width="150%" height="160%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0A2A7A" flood-opacity="0.34"/>
+    </filter>
+    <filter id="pencilShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="1" dy="4" stdDeviation="4" flood-color="#0A2A7A" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- 圆角底板 -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg)"/>
+
+  <!-- 摊开的书（阅读） -->
+  <g filter="url(#bookShadow)">
+    <!-- 封面边缘 -->
+    <path d="M 128 92 C 109 76 82 68 44 72 Q 36 73 36 81 L 36 192 Q 36 200 44 199 C 80 195 108 202 124 216 Q 128 219 132 216 C 148 202 176 195 212 199 Q 220 200 220 192 L 220 81 Q 220 73 212 72 C 174 68 147 76 128 92 Z" fill="#7FAEF8"/>
+    <!-- 左页 -->
+    <path d="M 128 86 C 110 70 82 62 48 66 L 48 188 C 82 184 110 192 128 208 Z" fill="url(#pageLeft)"/>
+    <!-- 右页 -->
+    <path d="M 128 86 C 146 70 174 62 208 66 L 208 188 C 174 184 146 192 128 208 Z" fill="url(#pageRight)"/>
+  </g>
+
+  <!-- 书脊 -->
+  <path d="M 128 88 V 206" stroke="#9DB9E8" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- 左页文字行 -->
+  <rect x="64" y="98" width="40" height="10" rx="5" fill="#2563EB"/>
+  <rect x="64" y="118" width="48" height="9" rx="4.5" fill="#C3D3EC"/>
+  <rect x="64" y="137" width="38" height="9" rx="4.5" fill="#C3D3EC"/>
+  <rect x="64" y="156" width="44" height="9" rx="4.5" fill="#C3D3EC"/>
+
+  <!-- 右页文字行 -->
+  <rect x="144" y="98" width="46" height="10" rx="5" fill="#2563EB"/>
+  <rect x="144" y="118" width="40" height="9" rx="4.5" fill="#C3D3EC"/>
+  <rect x="144" y="137" width="48" height="9" rx="4.5" fill="#C3D3EC"/>
+  <rect x="144" y="156" width="32" height="9" rx="4.5" fill="#C3D3EC"/>
+
+  <!-- 铅笔（书写） -->
+  <g filter="url(#pencilShadow)" transform="translate(230 102) rotate(135)">
+    <path d="M 10 -14 H 20 V 14 H 10 Q 0 14 0 0 Q 0 -14 10 -14 Z" fill="#FB7185"/>
+    <rect x="20" y="-14" width="8" height="28" fill="#E2E8F0"/>
+    <rect x="28" y="-14" width="58" height="28" fill="url(#pencil)"/>
+    <path d="M 86 -14 L 110 0 L 86 14 Z" fill="#FDE68A"/>
+    <path d="M 86 0 L 110 0 L 86 14 Z" fill="#FCD34D" opacity="0.75"/>
+    <path d="M 99 -4.9 L 110 0 L 99 4.9 Z" fill="#1E293B"/>
+  </g>
+</svg>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.zllcy</groupId>
+    <artifactId>zllcy-read-write-parent</artifactId>
+    <version>1.0.0</version>
+    <relativePath>../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>zllcy-read-write-core</artifactId>
+  <packaging>jar</packaging>
+  <name>zllcy-read-write-core</name>
+  <description>桌面端与 Android 端共用的纯 Java 核心：文档模型、编码 / 换行符、文件读写、JSON、查找替换、语法高亮区间、文本编辑与设置抽象</description>
+
+  <properties>
+    <!-- 核心同时供桌面与 Android 使用，固定编译到 Java 17 字节码。 -->
+    <maven.compiler.release>17</maven.compiler.release>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <!-- 只对版本资源做变量替换，其余资源保持原样复制。 -->
+    <resources>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>true</filtering>
+        <includes>
+          <include>com/zllcy/readwrite/version.properties</include>
+        </includes>
+      </resource>
+      <resource>
+        <directory>src/main/resources</directory>
+        <filtering>false</filtering>
+        <excludes>
+          <exclude>com/zllcy/readwrite/version.properties</exclude>
+        </excludes>
+      </resource>
+    </resources>
+  </build>
+</project>

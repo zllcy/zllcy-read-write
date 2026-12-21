@@ -1,0 +1,184 @@
+/* ============================================================
+ * ZLLCY READ WRITE — 浅色主题
+ * 配色变量定义在 .root 上；同时在 .context-menu / .tooltip 上重复定义，
+ * 使右键菜单与工具提示等独立弹窗也能解析到同一套配色。
+ * ============================================================ */
+
+.root, .context-menu, .tooltip {
+    -color-bg: #f5f6f8;
+    -color-surface: #ffffff;
+    -color-surface-alt: #f0f2f5;
+    -color-hover: #eaeef4;
+    -color-border: #dfe3e8;
+    -color-border-strong: #c9d0d9;
+    -color-text: #1f2328;
+    -color-text-2: #57606a;
+    -color-text-3: #8b949e;
+    -color-accent: #2563eb;
+    -color-accent-hover: #1d4ed8;
+    -color-accent-soft: #e4edfd;
+    -color-on-accent: #ffffff;
+    -color-danger: #d1242f;
+    -color-warning: #b7791f;
+    -color-success: #1a7f37;
+    -color-folder: #d29922;
+    -color-selection: rgba(37, 99, 235, 0.24);
+    -color-scroll-thumb: #c9d0d9;
+    -color-scroll-thumb-hover: #a9b3bf;
+    -color-tooltip-bg: #1f2328;
+    -color-tooltip-text: #ffffff;
+    -color-editor-bg: #ffffff;
+    -color-tabbar-bg: #e9ecf1;
+    -color-sidebar-bg: #f0f2f5;
+    -color-logo-start: #3b82f6;
+    -color-logo-end: #1d4ed8;
+    -color-md-code-bg: #f0f2f5;
+    -color-md-code-text: #1f2328;
+    -color-md-quote: #57606a;
+    -color-md-link: #0969da;
+    -color-md-hr: #dfe3e8;
+    -color-md-table-head: #f0f2f5;
+    -color-md-table-border: #dfe3e8;
+    -color-md-inline-code: #b35900;
+
+    /* 覆盖 Modena 基础变量，使菜单勾选标记等原生元素配色一致 */
+    -fx-base: -color-surface;
+    -fx-background: -color-bg;
+    -fx-control-inner-background: -color-surface;
+    -fx-control-inner-background-alt: -color-surface-alt;
+    -fx-text-base-color: -color-text;
+    -fx-text-background-color: -color-text;
+    -fx-accent: -color-accent;
+    -fx-focus-color: -color-accent;
+    -fx-faint-focus-color: transparent;
+    -fx-mark-color: -color-text;
+    -fx-mark-highlight-color: transparent;
+    -fx-selection-bar: -color-accent-soft;
+    -fx-selection-bar-non-focused: -color-hover;
+    -fx-selection-bar-text: -color-text;
+}
+
+/* ---------- 语法着色：JSON ---------- */
+.code-area .json-key {
+    -fx-fill: #0550ae;
+}
+.code-area .json-string {
+    -fx-fill: #0a7b3e;
+}
+.code-area .json-number {
+    -fx-fill: #b35900;
+}
+.code-area .json-literal {
+    -fx-fill: #8250df;
+}
+.code-area .json-punct {
+    -fx-fill: #57606a;
+}
+.code-area .json-invalid {
+    -fx-fill: #d1242f;
+}
+
+/* ---------- 语法着色：日志 ---------- */
+.code-area .log-error {
+    -fx-fill: #cf222e;
+    -fx-font-weight: bold;
+}
+.code-area .log-warn {
+    -fx-fill: #9a6700;
+    -fx-font-weight: bold;
+}
+.code-area .log-info {
+    -fx-fill: #0969da;
+}
+.code-area .log-debug {
+    -fx-fill: #6e7781;
+}
+.code-area .log-time {
+    -fx-fill: #6e7781;
+}
+.code-area .log-exception {
+    -fx-fill: #a40e26;
+}
+.code-area .log-stack {
+    -fx-fill: #6e7781;
+}
+
+/* ---------- 语法着色：Markdown ---------- */
+.code-area .md-heading {
+    -fx-font-weight: bold;
+    -fx-fill: #1f2328;
+}
+.code-area .md-h1 {
+    -fx-font-size: 1.7em;
+}
+.code-area .md-h2 {
+    -fx-font-size: 1.45em;
+}
+.code-area .md-h3 {
+    -fx-font-size: 1.25em;
+}
+.code-area .md-h4 {
+    -fx-font-size: 1.12em;
+}
+.code-area .md-h5 {
+    -fx-font-size: 1.04em;
+}
+.code-area .md-h6 {
+    -fx-fill: #57606a;
+}
+.code-area .md-heading-marker {
+    -fx-fill: #8b949e;
+}
+.code-area .md-code {
+    -fx-fill: #0a7b3e;
+}
+.code-area .md-code-fence {
+    -fx-fill: #6e7781;
+}
+.code-area .md-quote {
+    -fx-fill: #6e7781;
+}
+.code-area .md-quote-marker {
+    -fx-fill: #9a6700;
+    -fx-font-weight: bold;
+}
+.code-area .md-list-marker {
+    -fx-fill: #0969da;
+    -fx-font-weight: bold;
+}
+.code-area .md-task-marker {
+    -fx-fill: #1a7f37;
+    -fx-font-weight: bold;
+}
+.code-area .md-bold {
+    -fx-font-weight: bold;
+}
+.code-area .md-italic {
+    -fx-font-style: italic;
+}
+.code-area .md-strike {
+    -fx-strikethrough: true;
+    -fx-fill: #6e7781;
+}
+.code-area .md-inline-code {
+    -fx-fill: #b35900;
+}
+.code-area .md-link {
+    -fx-fill: #0969da;
+    -fx-underline: true;
+}
+.code-area .md-image {
+    -fx-fill: #8250df;
+}
+.code-area .md-escape {
+    -fx-fill: #8b949e;
+}
+.code-area .md-hr {
+    -fx-fill: #8b949e;
+}
+.code-area .md-table-sep {
+    -fx-fill: #6e7781;
+}
+.code-area .md-html {
+    -fx-fill: #8b949e;
+}

@@ -1,0 +1,18 @@
+2026-12-16 09:00:01,120 INFO  [main] com.zllcy.readwrite.ReadWriteApp - ZLLCY READ WRITE 正在启动
+2026-12-16 09:00:01,486 INFO  [main] com.zllcy.readwrite.io.AppSettings - 已加载用户设置：theme=light
+2026-12-16 09:00:02,015 DEBUG [JavaFX Application Thread] com.zllcy.readwrite.ui.MainWindow - 界面初始化完成，耗时 529 ms
+2026-12-16 09:00:05,320 INFO  [pool-1-thread-1] com.zllcy.readwrite.io.TextFileIO - 打开文件：D:\notes\sample.json（UTF-8，CRLF）
+2026-12-16 09:00:05,331 DEBUG [pool-1-thread-1] com.zllcy.readwrite.json.JsonFormatter - JSON 校验通过，共 128 行
+2026-12-16 09:00:12,004 WARN  [pool-1-thread-2] com.zllcy.readwrite.io.TextFileIO - 文件编码不是 UTF-8，已按 GB18030 回退解码：D:\notes\legacy.txt
+2026-12-16 09:01:44,877 ERROR [pool-1-thread-3] com.zllcy.readwrite.ui.MainWindow - 保存文件失败：D:\notes\readonly.txt
+java.nio.file.AccessDeniedException: D:\notes\readonly.txt
+	at java.base/sun.nio.fs.WindowsException.translateToIOException(WindowsException.java:90)
+	at java.base/sun.nio.fs.WindowsException.rethrowAsIOException(WindowsException.java:103)
+	at java.base/sun.nio.fs.WindowsFileCopy.move(WindowsFileCopy.java:406)
+	at com.zllcy.readwrite.io.TextFileIO.write(TextFileIO.java:109)
+	at com.zllcy.readwrite.ui.MainWindow.saveDocument(MainWindow.java:893)
+	... 12 more
+Caused by: java.lang.IllegalStateException: 编辑器状态不一致
+	at com.zllcy.readwrite.ui.EditorView.refreshDirty(EditorView.java:104)
+	... 18 more
+2026-12-16 09:02:03,250 INFO  [main] com.zllcy.readwrite.ReadWriteApp - 应用退出
