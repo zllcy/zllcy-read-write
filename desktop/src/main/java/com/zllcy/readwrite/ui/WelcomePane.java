@@ -44,7 +44,7 @@ public final class WelcomePane extends StackPane {
         title.getStyleClass().add("welcome-title");
         Label subtitle = new Label("本地文本中心 · 阅读 · 编辑 · 笔记");
         subtitle.getStyleClass().add("welcome-subtitle");
-        Label badge = new Label("TXT · JSON · LOG");
+        Label badge = new Label("多格式支持");
         badge.getStyleClass().add("welcome-badge");
 
         Button newButton = actionButton("新建文件", "file-plus", "primary");
