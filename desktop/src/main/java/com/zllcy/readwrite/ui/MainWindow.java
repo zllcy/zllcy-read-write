@@ -249,7 +249,6 @@ public final class MainWindow {
         MenuItem openFolderItem = item("打开文件夹…", shortcut(KeyCode.O, KeyCombination.SHIFT_DOWN), this::openFolderDialog);
 
         recentMenu = new Menu("最近打开");
-        recentMenu.setOnShowing(e -> rebuildRecentMenu());
 
         saveItem = item("保存", shortcut(KeyCode.S), this::saveActiveDocument);
         saveAsItem = item("另存为…", shortcut(KeyCode.S, KeyCombination.SHIFT_DOWN), this::saveActiveDocumentAs);
@@ -1854,6 +1853,9 @@ public final class MainWindow {
 
     private void refreshRecentUi() {
         welcomePane.setRecentFiles(config.getRecentFiles());
+        if (recentMenu != null) {
+            rebuildRecentMenu();
+        }
     }
 
     private void rebuildRecentMenu() {
