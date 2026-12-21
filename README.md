@@ -1,7 +1,33 @@
-# ZLLCY READ WRITE
+<p align="center">
+  <img src="docs/images/logo.png" width="88" alt="ZLLCY READ WRITE 应用图标">
+</p>
 
-基于 **JDK 21 + JavaFX 21** 的轻量级本地**文本中心**（ZLLCY 读写中心），面向日常的文本阅读、编辑与笔记编写，目标是替代 notepad-- 与 Typora 的常用场景。
-当前为 **v1.0.0**，支持阅读与编辑 `.txt`、`.json`、`.log`、Markdown（`.md` / `.markdown`）文件；Markdown 文档支持源码语法高亮、格式工具栏 / 格式菜单插入常用格式，以及仅编辑 / 编辑与预览 / 仅预览三种视图模式切换；Windows 下支持按需关联文件后缀。
+<h1 align="center">ZLLCY READ WRITE</h1>
+
+<p align="center">
+  文本阅读与处理，一个就够了<br>
+  轻量级本地文本中心 · TXT / JSON / LOG / Markdown 阅读、编辑、格式化与实时预览
+</p>
+
+<p align="center">
+  <img alt="Version 1.0.0" src="https://img.shields.io/badge/Version-1.0.0-2563EB?style=flat-square">
+  <img alt="Java 21" src="https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
+  <img alt="JavaFX 21" src="https://img.shields.io/badge/JavaFX-21-5A29E4?style=flat-square">
+  <img alt="Maven 3.6+" src="https://img.shields.io/badge/Maven-3.6%2B-C71A36?style=flat-square&logo=apachemaven&logoColor=white">
+  <img alt="Platform Windows" src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white">
+</p>
+
+ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** 的轻量级本地文本中心，面向日常文本阅读、编辑与 Markdown 笔记编写，目标是替代 notepad-- 与 Typora 的常用场景。当前为 **v1.0.0**，支持阅读与编辑 `.txt`、`.json`、`.log`、Markdown（`.md` / `.markdown`）文件；内置语法高亮、编码识别、查找替换、JSON 工具、Markdown 格式工具栏与实时预览、浅色 / 深色 / 跟随系统主题，以及 Windows 文件关联。
+
+## 界面预览
+
+<p align="center">
+  <a href="docs/images/preview.png">
+    <img src="docs/images/preview.png" width="100%" alt="ZLLCY READ WRITE 桌面端首页">
+  </a>
+</p>
+
+<p align="center"><sub>桌面端首页（浅色主题）：新建 / 打开文件与最近打开记录；点击图片可查看大图</sub></p>
 
 ## 功能特性
 
@@ -14,24 +40,27 @@
 | `.log` | 语法高亮：时间戳、日志级别（ERROR / WARN / INFO / DEBUG）、异常类名与堆栈行 |
 | `.md` / `.markdown` | 源码语法高亮（标题、强调、列表、任务列表、引用、代码块、链接、表格等）；格式工具栏 / 格式菜单插入常用格式；实时阅读预览，可在仅编辑 / 编辑与预览 / 仅预览之间切换（`Ctrl+Shift+P` 循环切换） |
 
-### 编辑与文件
+### 阅读与编辑
 
-- 多标签页编辑，未保存的标签页带圆点标记；关闭标签页或退出时提示保存。
-- 打开文件 / 打开文件夹；侧边栏文件树支持新建文件、在资源管理器中显示、刷新。
-- 支持把文件或文件夹拖入窗口打开，也支持通过命令行参数传入文件 / 文件夹路径。
-- 欢迎页展示最近打开的文件记录。
-- 撤销 / 重做、剪切 / 复制 / 粘贴、全选、右键菜单、转到指定行。
-- `Tab` / `Shift+Tab` 对选中行（或当前行）缩进 / 反缩进。
-- 查找替换栏：实时查找并选中匹配、`1 / N` 计数、区分大小写、正则表达式、替换当前与全部替换（正则模式支持 `$1`、`${name}` 等分组引用）。
-- 编码自动检测：UTF-8、UTF-8 BOM、GB18030、UTF-16 LE、UTF-16 BE；状态栏可**以其他编码重新打开**，或**转换为其他编码保存**（如 GBK、GB18030）。疑似二进制文件会给出提示。
-- 换行符自动检测与保留：CRLF / LF / CR，内部统一使用 LF，保存时按状态栏所选换行符写出。
-- 保存采用临时文件 + 原子替换，避免写入中断损坏原文件。
-- Markdown 格式插入：打开 Markdown 文档时，主工具栏下方显示格式工具栏，**格式** 菜单提供完整项：加粗、斜体、删除线、行内代码、H1–H6 标题、引用、无序 / 有序 / 任务列表、链接、图片、代码块、表格与分隔线。选中文本后点击可包裹标记，再次点击取消；无选区时插入占位文本并选中，便于直接输入替换；行级格式支持多行选区（自动跳过空行）与列表类型转换。
-- Markdown 阅读预览与视图模式：格式工具栏开头的 **编辑 / 分栏 / 预览** 按钮、**视图 → Markdown 视图** 菜单或 `Ctrl+Shift+P` 循环切换三种模式：仅编辑（全宽编辑区）、编辑与预览（左右分栏，默认）、仅预览（全宽阅读，只读并禁用编辑与格式操作）。切换模式不重新创建编辑器，文本、选区与撤销历史保持不变；输入后预览自动刷新（约 220ms 防抖）；支持标题、段落、粗体 / 斜体 / 删除线、行内代码、围栏代码块、引用、无序 / 有序 / 任务列表、表格、分隔线、链接与本地图片（相对当前文档目录解析）；超过 500,000 字符的文档暂停实时预览；不加载远程图片、不执行原始 HTML。
-- Windows 文件关联：在 **工具 → 文件关联（勾选后缀）…** 中勾选需要关联的后缀并点击“关联所选”，关联后双击文件直接以 ZLLCY READ WRITE 打开（详见下方“文件关联（Windows）”）。
-- 浅色 / 深色主题，跟随系统标题栏以外的所有界面（包括菜单、弹窗、对话框、提示）。
-- 应用图标为“摊开的书本 + 铅笔”，书本代表阅读、铅笔代表书写，体现读写中心的定位：显示在窗口标题栏、任务栏、欢迎页与“关于”对话框；提供 SVG 源文件、多尺寸 PNG 与 Windows ICO（`desktop/src/main/resources/icons/`）。
-- 设置自动持久化到用户目录下的 JSON 文件 `~/.zllcy-read-write/config.json`（Windows 为 `%USERPROFILE%\.zllcy-read-write\config.json`，可通过 `-Dzllcy.home=<目录>` 覆盖）：主题、字体大小、窗口大小与最大化状态、侧边栏状态、最近文件、JSON 缩进、行号 / 自动换行等。
+- **多标签页编辑**：未保存的标签页带圆点标记；关闭标签页或退出时提示保存。
+- **文件与文件夹**：打开文件 / 打开文件夹；侧边栏文件树支持新建文件、在资源管理器中显示、刷新；支持把文件或文件夹拖入窗口打开，也支持通过命令行参数传入文件 / 文件夹路径；欢迎页展示最近打开的文件记录。
+- **基础编辑**：撤销 / 重做、剪切 / 复制 / 粘贴、全选、右键菜单、转到指定行；`Tab` / `Shift+Tab` 对选中行（或当前行）缩进 / 反缩进。
+- **查找替换**：实时查找并选中匹配、`1 / N` 计数、区分大小写、正则表达式、替换当前与全部替换（正则模式支持 `$1`、`${name}` 等分组引用）。
+- **编码自动检测**：UTF-8、UTF-8 BOM、GB18030、UTF-16 LE、UTF-16 BE；状态栏可**以其他编码重新打开**，或**转换为其他编码保存**（如 GBK、GB18030）。疑似二进制文件会给出提示。
+- **换行符保留**：自动检测 CRLF / LF / CR，内部统一使用 LF，保存时按状态栏所选换行符写出。
+- **保存安全**：采用临时文件 + 原子替换，避免写入中断损坏原文件。
+
+### Markdown
+
+- **格式插入**：打开 Markdown 文档时，主工具栏下方显示格式工具栏，**格式** 菜单提供完整项：加粗、斜体、删除线、行内代码、H1–H6 标题、引用、无序 / 有序 / 任务列表、链接、图片、代码块、表格与分隔线。选中文本后点击可包裹标记，再次点击取消；无选区时插入占位文本并选中，便于直接输入替换；行级格式支持多行选区（自动跳过空行）与列表类型转换。
+- **阅读预览与视图模式**：格式工具栏开头的 **编辑 / 分栏 / 预览** 按钮、**视图 → Markdown 视图** 菜单或 `Ctrl+Shift+P` 循环切换三种模式：仅编辑（全宽编辑区）、编辑与预览（左右分栏，默认）、仅预览（全宽阅读，只读并禁用编辑与格式操作）。切换模式不重新创建编辑器，文本、选区与撤销历史保持不变；输入后预览自动刷新（约 220ms 防抖）；支持标题、段落、粗体 / 斜体 / 删除线、行内代码、围栏代码块、引用、无序 / 有序 / 任务列表、表格、分隔线、链接与本地图片（相对当前文档目录解析）；超过 500,000 字符的文档暂停实时预览；不加载远程图片、不执行原始 HTML。
+
+### 界面与系统
+
+- **浅色 / 深色 / 跟随系统主题**：**视图 → 主题** 可选择浅色、深色或跟随系统（跟随 Windows 系统应用主题自动切换）；切换时界面（菜单、弹窗、对话框、提示）与 Windows 原生标题栏同步换色。
+- **Windows 文件关联**：在 **工具 → 文件关联（勾选后缀）…** 中勾选需要关联的后缀并点击“关联所选”，关联后双击文件直接以 ZLLCY READ WRITE 打开（详见下方“文件关联（Windows）”）。
+- **应用图标**：图标为“摊开的书本 + 铅笔”，书本代表阅读、铅笔代表书写，体现读写中心的定位；显示在窗口标题栏、任务栏、欢迎页与“关于”对话框，并提供 SVG 源文件、多尺寸 PNG 与 Windows ICO（`desktop/src/main/resources/icons/`）。
+- **设置持久化**：自动保存到用户目录下的 JSON 文件 `~/.zllcy-read-write/config.json`（Windows 为 `%USERPROFILE%\.zllcy-read-write\config.json`，可通过 `-Dzllcy.home=<目录>` 覆盖）：主题、字体大小、窗口大小与最大化状态、侧边栏状态、最近文件、JSON 缩进、行号 / 自动换行等。
 
 ### 文件关联（Windows）
 
@@ -52,7 +81,7 @@
 - JavaFX 21 由 Maven 自动下载，无需单独安装 JavaFX SDK
 - 目标平台：Windows（主要验证平台）、macOS、Linux（JavaFX 支持的各平台）
 
-## 运行
+## 从源码运行
 
 项目为 Maven 多模块：`core` 是桌面端与后续 Android 端共用的纯 Java 核心，`desktop` 是 JavaFX 桌面客户端。首次运行或修改 `core` 后，先把模块安装到本地仓库，再启动桌面端：
 
@@ -81,7 +110,7 @@ JAVA_HOME="/c/Program Files/Java/jdk-21" mvn -pl desktop javafx:run
 JAVA_HOME="/c/Program Files/Java/jdk-21" mvn test
 ```
 
-共 146 个单元测试（JUnit 5）：`core` 模块 136 个，`desktop` 模块 10 个，覆盖：
+共 149 个单元测试（JUnit 5）：`core` 模块 136 个，`desktop` 模块 13 个，覆盖：
 
 - `JsonFormatterTest`（27）：格式化 / 压缩 / 校验、错误行列定位、键顺序与字面量保留、嵌套深度限制
 - `TextEditsTest`（20）：多行缩进 / 反缩进、选区映射、边界情况
@@ -97,6 +126,7 @@ JAVA_HOME="/c/Program Files/Java/jdk-21" mvn test
 - `FileAssociationsTest`（3）：文件关联后缀列表、后缀规范化与过滤
 - `UserChoiceHashTest`（3）：Windows 11 24H2+ `UserChoiceLatest` 哈希计算与规范化输入校验
 - `MarkdownViewModeTest`（2）：Markdown 视图模式的三态循环顺序与中文显示名称
+- `ThemePreferenceTest`（3）：主题偏好配置值解析、默认回退与固定主题解析
 
 ## 打包 Windows 可执行文件
 
@@ -131,7 +161,7 @@ powershell -ExecutionPolicy Bypass -File package\package-windows.ps1 -Installer
 
 便携版和安装版共用同一份用户设置（`%USERPROFILE%\.zllcy-read-write\config.json`），打包和升级不会删除已有配置。
 
-## 用户数据
+## 数据目录
 
 用户设置保存在用户目录下的：
 
@@ -139,7 +169,7 @@ powershell -ExecutionPolicy Bypass -File package\package-windows.ps1 -Installer
 ~/.zllcy-read-write/config.json
 ```
 
-Windows 下即 `C:\Users\<用户名>\.zllcy-read-write\config.json`。文件为可读的 JSON 格式，可以直接备份或手动修改（例如主题 `"theme": "light" / "dark"`、窗口大小、最近打开的文件等），修改后重启应用生效。开发或测试时可以通过系统属性 `zllcy.home` 指定其他数据目录。
+Windows 下即 `C:\Users\<用户名>\.zllcy-read-write\config.json`。文件为可读的 JSON 格式，可以直接备份或手动修改（例如主题 `"theme": "light" / "dark" / "system"`、窗口大小、最近打开的文件等），修改后重启应用生效。开发或测试时可以通过系统属性 `zllcy.home` 指定其他数据目录。
 
 ## 快捷键
 
@@ -240,7 +270,10 @@ desktop/                          JavaFX 21 桌面客户端
         ├── FindReplaceBar.java    查找 / 替换栏
         ├── StatusBar.java         状态栏（位置、统计、JSON 校验、换行符、编码）
         ├── Dialogs.java           跟随主题的对话框（提示、确认、输入）
-        ├── Theme.java             主题切换
+        ├── Theme.java             具体生效主题（浅色 / 深色）
+        ├── ThemePreference.java   主题偏好（浅色 / 深色 / 跟随系统）
+        ├── SystemTheme.java       读取 Windows 系统应用主题
+        ├── WindowAppearance.java  Windows 原生标题栏随主题着色（DWM）
         ├── AppIcon.java           应用图标加载（窗口图标、界面展示）
         └── Icons.java             SVG 图标
 desktop/src/main/resources/css/
@@ -256,6 +289,7 @@ desktop/src/main/resources/icons/
 desktop/src/test/java/             桌面端适配层单元测试
 
 examples/                          示例文件（sample.json / app.log / notes.txt / notes.md）
+docs/images/                       README 使用的应用图标与界面预览图
 package/                           Windows 打包脚本（package-windows.cmd / package-windows.ps1）
 ```
 

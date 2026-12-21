@@ -56,6 +56,7 @@ public final class ReadWriteApp extends Application {
     public void stop() {
         if (mainWindow != null) {
             mainWindow.saveWindowState();
+            mainWindow.shutdown();
         }
     }
 }

@@ -66,6 +66,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 
 /**
  * 主窗口：菜单栏、工具栏、侧边栏、标签页编辑区、查找替换栏与状态栏的组装与业务协调。
@@ -80,7 +83,13 @@ public final class MainWindow {
 
     private final Stage stage;
     private final AppConfig config;
-    private Theme theme;
+    private volatile ThemePreference themePreference;
+    private volatile Theme theme;
+    private final ScheduledExecutorService systemThemeWatcher = Executors.newSingleThreadScheduledExecutor(runnable -> {
+        Thread thread = new Thread(runnable, "zllcy-system-theme");
+        thread.setDaemon(true);
+        return thread;
+    });
     private double sidebarDivider;
     private boolean sidebarVisible;
     private boolean exitApproved;
@@ -117,6 +126,7 @@ public final class MainWindow {
     private RadioMenuItem markdownPreviewOnlyItem;
     private RadioMenuItem lightThemeItem;
     private RadioMenuItem darkThemeItem;
+    private RadioMenuItem systemThemeItem;
 
     private MenuItem saveItem;
     private MenuItem saveAsItem;
@@ -142,7 +152,8 @@ public final class MainWindow {
     public MainWindow(Stage stage, AppConfig config) {
         this.stage = stage;
         this.config = config;
-        this.theme = Theme.fromId(config.getTheme());
+        this.themePreference = ThemePreference.fromId(config.getTheme());
+        this.theme = themePreference.resolve();
         this.sidebarDivider = config.getSidebarDivider();
 
         if (!root.getStyleClass().contains("root")) {
@@ -193,6 +204,12 @@ public final class MainWindow {
         refreshRecentUi();
         updateThemeUi();
         updateContentState();
+        systemThemeWatcher.scheduleWithFixedDelay(this::pollSystemTheme, 1, 1, TimeUnit.SECONDS);
+    }
+
+    /** 停止后台系统主题监听（应用退出时调用）。 */
+    public void shutdown() {
+        systemThemeWatcher.shutdownNow();
     }
 
     /** 供 ReadWriteApp 放入 Scene 的根节点。 */
@@ -366,12 +383,15 @@ public final class MainWindow {
         ToggleGroup themeGroup = new ToggleGroup();
         lightThemeItem = new RadioMenuItem("浅色");
         lightThemeItem.setToggleGroup(themeGroup);
-        lightThemeItem.setOnAction(e -> applyTheme(Theme.LIGHT, true));
+        lightThemeItem.setOnAction(e -> selectThemePreference(ThemePreference.LIGHT, true));
         darkThemeItem = new RadioMenuItem("深色");
         darkThemeItem.setToggleGroup(themeGroup);
-        darkThemeItem.setOnAction(e -> applyTheme(Theme.DARK, true));
+        darkThemeItem.setOnAction(e -> selectThemePreference(ThemePreference.DARK, true));
+        systemThemeItem = new RadioMenuItem("跟随系统");
+        systemThemeItem.setToggleGroup(themeGroup);
+        systemThemeItem.setOnAction(e -> selectThemePreference(ThemePreference.SYSTEM, true));
         Menu themeMenu = new Menu("主题");
-        themeMenu.getItems().addAll(lightThemeItem, darkThemeItem);
+        themeMenu.getItems().addAll(lightThemeItem, darkThemeItem, systemThemeItem);
 
         viewMenu.getItems().addAll(viewSidebarItem, viewLineNumbersItem, viewWordWrapItem,
                 markdownViewMenu, new SeparatorMenuItem(), zoomIn, zoomOut, zoomReset,
@@ -429,8 +449,7 @@ public final class MainWindow {
         tbJson = toolButton("braces", "格式化 JSON (Ctrl+Shift+F)", this::formatJson);
         tbSidebar = toolButton("sidebar", "显示/隐藏侧边栏 (Ctrl+B)",
                 () -> applySidebarVisibility(!sidebarVisible, true));
-        tbTheme = toolButton("moon", "切换主题",
-                () -> applyTheme(theme == Theme.LIGHT ? Theme.DARK : Theme.LIGHT, true));
+        tbTheme = toolButton("moon", "切换主题", this::toggleTheme);
 
         Region spacer = new Region();
         HBox.setHgrow(spacer, Priority.ALWAYS);
@@ -567,6 +586,16 @@ public final class MainWindow {
     public void initializeScene(Scene scene) {
         this.scene = scene;
         Theme.apply(scene, theme);
+        stage.showingProperty().addListener((obs, wasShowing, showing) -> {
+            if (showing) {
+                applyWindowAppearance();
+                Platform.runLater(this::applyWindowAppearance);
+            }
+        });
+        if (stage.isShowing()) {
+            applyWindowAppearance();
+            Platform.runLater(this::applyWindowAppearance);
+        }
         scene.addEventFilter(KeyEvent.KEY_PRESSED, event -> {
             if (event.getCode() == KeyCode.ESCAPE && findBar.isShowing()) {
                 findBar.close();
@@ -1764,29 +1793,76 @@ public final class MainWindow {
     // 主题与视图设置
     // =====================================================================
 
-    private void applyTheme(Theme newTheme, boolean persist) {
-        theme = newTheme;
-        if (persist) {
-            config.setTheme(theme.id());
+    private void toggleTheme() {
+        ThemePreference next = theme == Theme.DARK ? ThemePreference.LIGHT : ThemePreference.DARK;
+        selectThemePreference(next, true);
+    }
+
+    private void selectThemePreference(ThemePreference preference, boolean persist) {
+        if (preference == null) {
+            return;
         }
+        themePreference = preference;
+        if (persist) {
+            config.setTheme(preference.id());
+        }
+        applyTheme(preference.resolve());
+    }
+
+    private void applyTheme(Theme newTheme) {
+        theme = newTheme == null ? Theme.LIGHT : newTheme;
         if (scene != null) {
             Theme.apply(scene, theme);
         }
         forEachView(view -> view.setTheme(theme));
+        applyWindowAppearance();
         updateThemeUi();
+    }
+
+    private void applyWindowAppearance() {
+        if (stage.isShowing()) {
+            WindowAppearance.apply(stage, theme);
+        }
+    }
+
+    private void pollSystemTheme() {
+        if (themePreference != ThemePreference.SYSTEM) {
+            return;
+        }
+        Theme current;
+        try {
+            current = SystemTheme.current();
+        } catch (Throwable error) {
+            return;
+        }
+        if (current == theme) {
+            return;
+        }
+        Platform.runLater(() -> {
+            if (themePreference == ThemePreference.SYSTEM && current != theme) {
+                applyTheme(current);
+            }
+        });
     }
 
     private void updateThemeUi() {
         boolean dark = theme == Theme.DARK;
         if (lightThemeItem != null) {
-            lightThemeItem.setSelected(!dark);
+            lightThemeItem.setSelected(themePreference == ThemePreference.LIGHT);
         }
         if (darkThemeItem != null) {
-            darkThemeItem.setSelected(dark);
+            darkThemeItem.setSelected(themePreference == ThemePreference.DARK);
+        }
+        if (systemThemeItem != null) {
+            systemThemeItem.setSelected(themePreference == ThemePreference.SYSTEM);
         }
         if (tbTheme != null) {
             tbTheme.setGraphic(Icons.icon(dark ? "sun" : "moon", 17));
-            tbTheme.setTooltip(new Tooltip(dark ? "切换到浅色主题" : "切换到深色主题"));
+            String target = dark ? "浅色" : "深色";
+            String tip = themePreference == ThemePreference.SYSTEM
+                    ? "当前跟随系统（" + (dark ? "深色" : "浅色") + "），点击切换到" + target + "主题"
+                    : "切换到" + target + "主题";
+            tbTheme.setTooltip(new Tooltip(tip));
         }
     }
 
