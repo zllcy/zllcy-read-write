@@ -10,14 +10,13 @@
 </p>
 
 <p align="center">
-  <img alt="Version 1.0.0" src="https://img.shields.io/badge/Version-1.0.0-2563EB?style=flat-square">
   <img alt="Java 21" src="https://img.shields.io/badge/Java-21-ED8B00?style=flat-square&logo=openjdk&logoColor=white">
   <img alt="JavaFX 21" src="https://img.shields.io/badge/JavaFX-21-5A29E4?style=flat-square">
   <img alt="Maven 3.6+" src="https://img.shields.io/badge/Maven-3.6%2B-C71A36?style=flat-square&logo=apachemaven&logoColor=white">
   <img alt="Platform Windows" src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white">
 </p>
 
-ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** 的轻量级本地文本中心，面向日常文本阅读、编辑与 Markdown 笔记编写，目标是替代 notepad-- 与 Typora 的常用场景。当前为 **v1.0.0**，支持阅读与编辑 `.txt`、`.json`、`.log`、Markdown（`.md` / `.markdown`）文件；内置语法高亮、编码识别、查找替换、JSON 工具、Markdown 格式工具栏与实时预览、浅色 / 深色 / 跟随系统主题，以及 Windows 文件关联。
+ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** 的轻量级本地文本中心，面向日常文本阅读、编辑与 Markdown 笔记编写，目标是替代 notepad-- 与 Typora 的常用场景。支持阅读与编辑 `.txt`、`.json`、`.log`、Markdown（`.md` / `.markdown`）文件；内置语法高亮、编码识别、查找替换、JSON 工具、Markdown 格式工具栏与实时预览、浅色 / 深色 / 跟随系统主题，以及 Windows 文件关联。
 
 ## 界面预览
 
