@@ -168,7 +168,7 @@ public final class MainWindow {
         });
         statusBar = new StatusBar(this::changeLineEnding, this::convertEncoding, this::reopenWithEncoding);
         welcomePane = new WelcomePane(this::newDocument, this::openFileDialog, this::openFolderDialog,
-                this::openFile, () -> {
+                this::openBookshelf, this::openFile, () -> {
                     config.clearRecentFiles();
                     refreshRecentUi();
                 });
@@ -255,7 +255,19 @@ public final class MainWindow {
     private void buildMenus() {
         menuBar.getStyleClass().add("main-menu-bar");
         menuBar.getMenus().addAll(buildFileMenu(), buildEditMenu(), buildSearchMenu(),
-                buildFormatMenu(), buildViewMenu(), buildToolsMenu(), buildHelpMenu());
+                buildFormatMenu(), buildViewMenu(), buildBookshelfMenu(),
+                buildToolsMenu(), buildHelpMenu());
+    }
+
+    private Menu buildBookshelfMenu() {
+        Menu bookshelfMenu = new Menu("书架");
+        MenuItem openBookshelfItem = item("打开书架", null, this::openBookshelf);
+        bookshelfMenu.getItems().add(openBookshelfItem);
+        return bookshelfMenu;
+    }
+
+    private void openBookshelf() {
+        Dialogs.info(stage, theme, "书架", "敬请期待", "书架功能正在开发中，敬请期待。");
     }
 
     private Menu buildFileMenu() {

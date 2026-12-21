@@ -60,6 +60,7 @@ ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** �
 - **浅色 / 深色 / 跟随系统主题**：**视图 → 主题** 可选择浅色、深色或跟随系统（跟随 Windows 系统应用主题自动切换）；切换时界面（菜单、弹窗、对话框、提示）与 Windows 原生标题栏同步换色。
 - **Windows 文件关联**：在 **工具 → 文件关联（勾选后缀）…** 中勾选需要关联的后缀并点击“关联所选”，关联后双击文件直接以 ZLLCY READ WRITE 打开（详见下方“文件关联（Windows）”）。
 - **应用图标**：图标为“摊开的书本 + 铅笔”，书本代表阅读、铅笔代表书写，体现读写中心的定位；显示在窗口标题栏、任务栏、欢迎页与“关于”对话框，并提供 SVG 源文件、多尺寸 PNG 与 Windows ICO（`desktop/src/main/resources/icons/`）。
+- **书架入口**：欢迎页与菜单栏已预留 **书架** 按钮 / 菜单，后续接入独立书架页面；当前点击显示“敬请期待”提示。
 - **设置持久化**：自动保存到用户目录下的 JSON 文件 `~/.zllcy-read-write/config.json`（Windows 为 `%USERPROFILE%\.zllcy-read-write\config.json`，可通过 `-Dzllcy.home=<目录>` 覆盖）：主题、字体大小、窗口大小与最大化状态、侧边栏状态、最近文件、JSON 缩进、行号 / 自动换行等。
 
 ### 文件关联（Windows）
@@ -329,6 +330,7 @@ package/                           Windows 打包脚本（package-windows.cmd / 
 
 ## 后续计划
 
+- 书架页面：接入欢迎页与菜单栏预留的书架入口，支持书籍 / 文档管理与阅读
 - Markdown 增强：代码块语言着色、目录大纲、导出 HTML / PDF
 - 更多语言模式的语法高亮（XML、YAML、INI、Properties 等）
 - 正则替换预览、按文件类型记忆缩进等编辑增强

@@ -620,8 +620,8 @@
     -fx-padding: 3 12 3 12;
 }
 .welcome-actions .button {
-    -fx-padding: 8 16 8 16;
-    -fx-min-width: 128;
+    -fx-padding: 8 12 8 12;
+    -fx-min-width: 108;
     -fx-font-size: 13px;
 }
 .welcome-actions .button .icon {

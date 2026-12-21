@@ -30,7 +30,7 @@ public final class WelcomePane extends StackPane {
     private final Label emptyRecentLabel = new Label("暂无最近文件");
     private final Consumer<Path> onOpenRecent;
 
-    public WelcomePane(Runnable onNew, Runnable onOpenFile, Runnable onOpenFolder,
+    public WelcomePane(Runnable onNew, Runnable onOpenFile, Runnable onOpenFolder, Runnable onBookshelf,
                        Consumer<Path> onOpenRecent, Runnable onClearRecent) {
         this.onOpenRecent = onOpenRecent;
 
@@ -53,7 +53,9 @@ public final class WelcomePane extends StackPane {
         openFileButton.setOnAction(e -> onOpenFile.run());
         Button openFolderButton = actionButton("打开文件夹", "sidebar", null);
         openFolderButton.setOnAction(e -> onOpenFolder.run());
-        HBox actions = new HBox(10, newButton, openFileButton, openFolderButton);
+        Button bookshelfButton = actionButton("书架", "bookshelf", null);
+        bookshelfButton.setOnAction(e -> onBookshelf.run());
+        HBox actions = new HBox(10, newButton, openFileButton, openFolderButton, bookshelfButton);
         actions.setAlignment(Pos.CENTER);
         actions.getStyleClass().add("welcome-actions");
 
@@ -112,7 +114,7 @@ public final class WelcomePane extends StackPane {
             button.getStyleClass().add(extraClass);
         }
         button.setGraphicTextGap(8);
-        button.setMinWidth(126);
+        button.setMinWidth(108);
         button.setFocusTraversable(true);
         return button;
     }

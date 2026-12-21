@@ -1,8 +1,11 @@
 package com.zllcy.readwrite.ui;
 
+import javafx.application.Platform;
 import javafx.scene.Scene;
 import javafx.scene.control.DialogPane;
 import javafx.scene.paint.Color;
+import javafx.stage.Stage;
+import javafx.stage.Window;
 
 import java.net.URL;
 import java.util.Locale;
@@ -67,6 +70,24 @@ public enum Theme {
             pane.getStyleClass().add("app-dialog");
         }
         pane.getStylesheets().setAll(APP_CSS, theme.cssUrl());
+        // 弹框是独立窗口，原生标题栏需要在窗口显示后单独应用主题。
+        pane.sceneProperty().addListener((obs, oldScene, newScene) -> {
+            if (newScene != null) {
+                applyWindowAppearanceLater(newScene, theme);
+            }
+        });
+        if (pane.getScene() != null) {
+            applyWindowAppearanceLater(pane.getScene(), theme);
+        }
+    }
+
+    private static void applyWindowAppearanceLater(Scene scene, Theme theme) {
+        Platform.runLater(() -> {
+            Window window = scene.getWindow();
+            if (window instanceof Stage stage) {
+                WindowAppearance.apply(stage, theme);
+            }
+        });
     }
 
     private static String resource(String path) {

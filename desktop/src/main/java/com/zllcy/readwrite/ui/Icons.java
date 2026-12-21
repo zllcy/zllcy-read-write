@@ -70,7 +70,9 @@ public final class Icons {
             Map.entry("table",
                     "M10 10.02h5V21h-5zM17 21h3c1.1 0 2-.9 2-2v-9h-5v11zm3-18H5c-1.1 0-2 .9-2 2v3h19V5c0-1.1-.9-2-2-2zM3 19c0 1.1.9 2 2 2h3V10H3v9z"),
             Map.entry("horizontal-rule",
-                    "M4 11h16v2H4z")
+                    "M4 11h16v2H4z"),
+            Map.entry("bookshelf",
+                    "M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 10l-2.5-1.5L15 12V4h5v8z")
     );
 
     private Icons() {

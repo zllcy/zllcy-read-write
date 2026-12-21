@@ -95,8 +95,8 @@ public final class WindowAppearance {
         if (title == null || title.isEmpty()) {
             return false;
         }
-        if (expectedTitle != null && title.equals(expectedTitle)) {
-            return true;
+        if (expectedTitle != null && !expectedTitle.isEmpty()) {
+            return title.equals(expectedTitle);
         }
         return MainWindow.APP_NAME.equals(title) || title.endsWith(" — " + MainWindow.APP_NAME);
     }
