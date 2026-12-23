@@ -504,6 +504,34 @@
 .editor-scroll .viewport {
     -fx-background-color: -color-editor-bg;
 }
+.editor-scroll > .scroll-bar:vertical {
+    -fx-min-width: 14px;
+    -fx-pref-width: 14px;
+}
+.editor-scroll > .scroll-bar:horizontal {
+    -fx-min-height: 14px;
+    -fx-pref-height: 14px;
+}
+/* JavaFX derives minimum thumb length from the cross-axis size of the hidden end buttons. */
+.editor-scroll > .scroll-bar:vertical .increment-button,
+.editor-scroll > .scroll-bar:vertical .decrement-button {
+    -fx-pref-width: 18px;
+}
+.editor-scroll > .scroll-bar:horizontal .increment-button,
+.editor-scroll > .scroll-bar:horizontal .decrement-button {
+    -fx-pref-height: 18px;
+}
+.editor-scroll > .scroll-bar .track {
+    -fx-background-color: derive(-color-scroll-thumb, 20%);
+    -fx-opacity: 0.5;
+}
+.editor-scroll > .scroll-bar .thumb {
+    -fx-background-color: -color-scroll-thumb-hover;
+}
+.editor-scroll > .scroll-bar .thumb:hover,
+.editor-scroll > .scroll-bar .thumb:pressed {
+    -fx-background-color: -fx-accent;
+}
 .code-area {
     -fx-background-color: -color-editor-bg;
     -fx-padding: 6 0 6 0;

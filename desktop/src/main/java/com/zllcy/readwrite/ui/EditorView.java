@@ -16,6 +16,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.control.IndexRange;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane.ScrollBarPolicy;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Region;
@@ -55,6 +56,7 @@ public final class EditorView extends StackPane {
         this.document = document;
         this.area = new CodeArea();
         this.scrollPane = new VirtualizedScrollPane<>(area);
+        scrollPane.setVbarPolicy(ScrollBarPolicy.AS_NEEDED);
 
         getStyleClass().add("editor-view");
         scrollPane.getStyleClass().add("editor-scroll");
