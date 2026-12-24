@@ -5,8 +5,7 @@
 <h1 align="center">ZLLCY READ WRITE</h1>
 
 <p align="center">
-  文本阅读与处理，一个就够了<br>
-  文本编辑 · Markdown 实时预览 · 本地与 WebDAV 书架 · 多格式电子书阅读
+  文本编辑 · Markdown 实时预览 · 本地与 WebDAV 书架 · 电子书阅读
 </p>
 
 <p align="center">
@@ -16,7 +15,9 @@
   <img alt="Platform Windows" src="https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white">
 </p>
 
-ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** 的轻量级本地文本中心，面向日常文本阅读、编辑与 Markdown 笔记编写，目标是替代 notepad-- 与 Typora 的常用场景。支持阅读与编辑 `.txt`、`.json`、`.log`、Markdown（`.md` / `.markdown`）文件；内置语法高亮、编码识别、查找替换、JSON 工具、Markdown 格式工具栏与实时预览、浅色 / 深色 / 跟随系统主题，以及 Windows 文件关联。
+**ZLLCY 读写中心**是一款基于 JavaFX 的桌面应用。你可以在编辑器里处理文本、查看日志、格式化 JSON 或编写 Markdown，也可以把本地目录和 WebDAV 中的电子书放到同一个书架，按章节阅读并记录进度。
+
+[文本编辑](#文本编辑) · [书架与阅读](#书架与阅读) · [快捷键](#快捷键) · [从源码运行](#从源码运行) · [打包 Windows 可执行文件](#打包-windows-可执行文件)
 
 ## 界面预览
 
@@ -24,9 +25,7 @@ ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** �
 
 [![书架](docs/images/bookshelf.png)](docs/images/bookshelf.png)
 
-## 功能特性
-
-### 文件类型
+## 文本编辑
 
 | 类型 | 支持情况 |
 | --- | --- |
@@ -35,7 +34,7 @@ ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** �
 | `.log` | 语法高亮：时间戳、日志级别（ERROR / WARN / INFO / DEBUG）、异常类名与堆栈行 |
 | `.md` / `.markdown` | 源码语法高亮（标题、强调、列表、任务列表、引用、代码块、链接、表格等）；格式工具栏 / 格式菜单插入常用格式；实时阅读预览，可在仅编辑 / 编辑与预览 / 仅预览之间切换（`Ctrl+Shift+P` 循环切换） |
 
-### 阅读与编辑
+### 编辑器
 
 - **多标签页编辑**：未保存的标签页带圆点标记；关闭标签页或退出时提示保存。
 - **文件与文件夹**：打开文件 / 打开文件夹；侧边栏文件树支持新建文件、在资源管理器中显示、刷新；支持把文件或文件夹拖入窗口打开，也支持通过命令行参数传入文件 / 文件夹路径；欢迎页展示最近打开的文件记录。
@@ -56,20 +55,55 @@ ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** �
 - **Windows 文件关联**：在 **工具 → 文件关联（勾选后缀）…** 中勾选需要关联的后缀并点击“关联所选”，关联后双击文件直接以 ZLLCY READ WRITE 打开（详见下方“文件关联（Windows）”）。
 - **应用图标**：图标为“摊开的书本 + 铅笔”，书本代表阅读、铅笔代表书写，体现读写中心的定位；显示在窗口标题栏、任务栏、欢迎页与“关于”对话框，并提供 SVG 源文件、多尺寸 PNG 与 Windows ICO（`desktop/src/main/resources/icons/`）。
 
-### 书架与阅读
+## 书架与阅读
 
-从欢迎页或工具栏打开 **书架 → 刮削设置**。本地目录可用“添加目录”逐个选择，也可以每行输入一个路径。WebDAV 支持同一服务地址和账号下的多个根目录，每行一个，留空扫描服务根目录。建议使用 HTTPS。旧版 Windows DPAPI 配置仍可读取。重新保存书源后，密码将以明文保存在本机的 `bookshelf.properties` 中，请勿分享该文件。
+### 添加书源
 
-“仅保存”写入配置，“保存并刮削”还会立即递归扫描并合并书源。重启后首次打开书架时自动扫描已配置的书源。重叠路径只收录一次。移除对应行可移除本地目录，清空服务地址并保存可停用 WebDAV 并清除保存的密码。原文件和阅读记录都会保留。书源设置和阅读进度保存在应用数据目录的 `bookshelf.properties`。
+1. 从欢迎页或工具栏打开 **书架 → 刮削设置**。
+2. 添加本地目录、WebDAV 书源，或同时配置两者。每个目录单独一行，扫描时包含子目录。
+3. 点击 **保存并刮削** 立即扫描。只想保存配置时，点击 **保存**，之后可在书架点击 **重新刮削**。
 
-- 书架只收录 **TXT、EPUB、MOBI、PDF、AZW3**。支持按来源筛选、搜索、最近阅读和续读。仅在书架点开 TXT 时使用只读阅读器，其他入口仍使用文本编辑器。
-- 本地 EPUB 读取书名、作者、内嵌封面并按章节顺序提取正文。WebDAV 优先使用同目录同名的 JPG、JPEG 或 PNG（上限 8 MB）。没有同名图片时，使用 HTTP Range 分段读取 EPUB、MOBI、AZW3 或 PDF 封面，TXT 仅使用同名图片。服务器忽略 Range 时会临时接收完整文件，打开正文仍需单独下载。
-- WebDAV 缩略图保存在应用数据目录的 `covers/webdav`。重新刮削会枚举目录，比较书籍和封面图的 ETag、修改时间及大小，复用未变化的封面。服务器缺少 ETag 和修改时间时，缓存 24 小时后在下次扫描时重新检查。
-- 阅读器支持连续滚动和按屏翻页。点击左右边缘或按方向键、Page Up / Page Down 翻页，点击中间隐藏或恢复工具栏，F11 切换全屏。拖动进度条定位，点击右下角进度输入页码或百分比。目录侧栏可查看书签，Ctrl+F 搜索正文（PDF 搜索目录）。
-- PDF 保留原版页面，缩放时切换到滚动模式。EPUB 支持章节标题、代码块和内嵌位图。文字阅读可调整字号、行距、版心和纸张颜色。TXT、MOBI、AZW3 正文及 EPUB 解析的章节上限为 32 MB。MOBI 和 AZW3 支持无加密、未压缩或 PalmDOC 压缩的正文，不支持 HUFF/CDIC、DRM 和复杂版式还原。
-- **设置持久化**：自动保存到用户目录下的 JSON 文件 `~/.zllcy-read-write/config.json`（Windows 为 `%USERPROFILE%\.zllcy-read-write\config.json`，可通过 `-Dzllcy.home=<目录>` 覆盖）：主题、字体大小、窗口大小与最大化状态、侧边栏状态、最近文件、JSON 缩进、行号 / 自动换行等。
+| 书源 | 配置方式 |
+| --- | --- |
+| 本地目录 | 输入路径或点击 **浏览** 选择文件夹。点击 **添加目录** 可继续添加。 |
+| WebDAV | 填写服务地址、用户名和密码，点击 **测试连接**。同一账号可配置多个根目录，例如 `/Books` 和 `/Novels`。根目录全部留空时扫描服务根目录。 |
 
-### 文件关联（Windows）
+移除目录不会删除原书或阅读记录。清空 WebDAV 服务地址并保存，可停用远程书源并清除已保存的密码。
+
+> **隐私提示**　建议使用 HTTPS。WebDAV 密码以明文保存在本机的 `bookshelf.properties`，请勿分享此文件。
+
+### 查找与阅读
+
+在 **全部书籍** 中按书名、作者或格式搜索，或切换到 **最近阅读** 继续上次的进度。本地与 WebDAV 的文件名相同（含扩展名，忽略大小写）时，全部书籍优先显示本地版本。切换到 **WebDAV** 仍可查看远程版本。
+
+| 格式 | 阅读支持 |
+| --- | --- |
+| TXT | 从书架打开时使用只读阅读器。通过 **打开文件** 或文件关联打开时使用文本编辑器。 |
+| EPUB | 按章节顺序阅读，支持标题、代码块和内嵌插图。本地与 WebDAV 均支持 WebP 封面和插图。 |
+| MOBI、AZW3 | 支持未加密、未压缩或使用 PalmDOC 压缩的正文。生成目录时跳过目录页中的章节链接。 |
+| PDF | 保留原版页面，支持整页查看和缩放，缩放后切换到滚动模式。 |
+
+- **翻页**　点击页面左右边缘，或使用方向键、`Page Up` 和 `Page Down`。点击页面中央可隐藏或显示工具栏，`F11` 切换全屏。
+- **定位**　在目录侧栏查看当前章节和书签，拖动进度条或点击右下角输入页码、百分比。`Ctrl+F` 搜索正文，PDF 仅搜索目录。
+- **排版**　文字阅读支持按屏翻页和连续滚动，可调整字号、行距、版心和纸张颜色。
+
+### 自动刮削与缓存
+
+书架优先加载上次成功扫描的书目。新增或修改书籍后，可手动点击 **重新刮削**，也可在 **刮削设置** 中按分钟、小时或天设置周期，最长 365 天。默认值 `0` 表示关闭定时扫描。
+
+书架顶部显示上次成功扫描时间，设置页显示下次预计扫描时间。自动扫描在书架打开时检查，阅读或配置书源期间暂停。扫描失败不会覆盖上次成功保存的书目。
+
+<details>
+<summary>WebDAV 封面、下载方式与格式限制</summary>
+
+- 优先查找同目录、同名的 JPG、JPEG 或 PNG 封面（最大 8 MB），例如为 `小说.txt` 配置 `小说.jpg`。TXT 仅支持这种封面。
+- 没有同名图片时，尝试通过 HTTP Range 分段读取 EPUB、MOBI、AZW3 或 PDF 的封面。服务器忽略 Range 请求时可能需要下载整本书。首次打开远程正文时需要下载原书。
+- 重新刮削会枚举目录，根据 ETag、修改时间和大小复用未变化的缩略图。缺少 ETag 和修改时间时，缩略图缓存 24 小时后在下次读取时重新检查。
+- 阅读器对 TXT、MOBI、AZW3 正文及 EPUB 解析的章节内容设有 32 MB 上限。MOBI 和 AZW3 不支持 HUFF/CDIC、DRM 或复杂版式还原。
+
+</details>
+
+## 文件关联（Windows）
 
 - **按需勾选后缀**：在 **工具 → 文件关联（勾选后缀）…** 中勾选需要关联到 ZLLCY READ WRITE 的后缀（支持全选 / 取消全选），再点击“关联所选”或“取消所选关联”。可用后缀：
 
@@ -113,27 +147,14 @@ JAVA_HOME="/c/Program Files/Java/jdk-21" mvn -pl desktop javafx:run
 
 ## 测试
 
+在项目根目录使用 JDK 21 运行全部 JUnit 5 测试：
+
 ```bash
-JAVA_HOME="/c/Program Files/Java/jdk-21" mvn test
+mvn test
 ```
 
-共 149 个单元测试（JUnit 5）：`core` 模块 136 个，`desktop` 模块 13 个，覆盖：
-
-- `JsonFormatterTest`（27）：格式化 / 压缩 / 校验、错误行列定位、键顺序与字面量保留、嵌套深度限制
-- `TextEditsTest`（20）：多行缩进 / 反缩进、选区映射、边界情况
-- `SearchEngineTest`（17）：字面量与正则查找、回绕、替换与分组引用、零长度匹配
-- `TextFileIOTest`（13）：编码检测与写出、BOM、换行符转换、原子写入、GBK 不可编码字符报错
-- `SyntaxHighlighterTest`（12）：JSON / 日志语法着色区间、超长文本自动禁用高亮（核心层 `HighlightSpan`）
-- `MarkdownParserTest`（9）：Markdown 块级与行内解析（标题、围栏代码、列表与任务项、引用、表格、链接 / 图片、强调、换行）
-- `MarkdownEditsTest`（18）：Markdown 加粗 / 斜体 / 删除线 / 行内代码的包裹与取消、标题 / 引用 / 列表前缀切换、链接 / 图片、代码块 / 表格 / 分隔线插入与选区映射
-- `AppConfigTest`（9）：默认值、持久化、非法值归一化与截断（使用内存 `ConfigStore`）
-- `JsonFileConfigStoreTest`（6）：JSON 设置文件读写、转义、类型保持、损坏文件回退与 AppConfig 集成
-- `MarkdownHighlighterTest`（5）：Markdown 文件扩展名识别、源码高亮样式区间、未闭合标记容错与超长文本禁用
-- `RichTextFxStyleSpansTest`（2）：核心层高亮区间转换为 RichTextFX `StyleSpans` 的长度与样式类校验
-- `FileAssociationsTest`（3）：文件关联后缀列表、后缀规范化与过滤
-- `UserChoiceHashTest`（3）：Windows 11 24H2+ `UserChoiceLatest` 哈希计算与规范化输入校验
-- `MarkdownViewModeTest`（2）：Markdown 视图模式的三态循环顺序与中文显示名称
-- `ThemePreferenceTest`（3）：主题偏好配置值解析、默认回退与固定主题解析
+- **core** 覆盖文本读写、编码与换行符、查找替换、JSON、Markdown、书源扫描和电子书解析。
+- **desktop** 覆盖主题与视图模式、Windows 文件关联、书架去重、刮削周期换算、WebDAV 分段读取和缓存恢复。
 
 ## 打包 Windows 可执行文件
 
@@ -170,15 +191,19 @@ powershell -ExecutionPolicy Bypass -File package\package-windows.ps1 -Installer
 
 ## 数据目录
 
-用户设置保存在用户目录下的：
+默认目录为 `~/.zllcy-read-write/`，Windows 下为 `%USERPROFILE%\.zllcy-read-write\`。开发或测试时可通过系统属性 `zllcy.home` 指定其他目录。
 
-```
-~/.zllcy-read-write/config.json
-```
-
-Windows 下即 `C:\Users\<用户名>\.zllcy-read-write\config.json`。文件为可读的 JSON 格式，可以直接备份或手动修改（例如主题 `"theme": "light" / "dark" / "system"`、窗口大小、最近打开的文件等），修改后重启应用生效。开发或测试时可以通过系统属性 `zllcy.home` 指定其他数据目录。
+| 文件或目录 | 内容 |
+| --- | --- |
+| `config.json` | 主题、窗口大小和最近打开的文件等应用设置 |
+| `bookshelf.properties` | 书源、WebDAV 凭据、自动刮削周期、阅读进度和书签 |
+| `bookshelf.idx` | 上次成功扫描的书目索引，可重新刮削生成 |
+| `covers/webdav/` | WebDAV 封面缩略图缓存 |
+| `associations.properties` | Windows 文件关联备份 |
 
 ## 快捷键
+
+以下快捷键适用于编辑器。阅读器操作见[查找与阅读](#查找与阅读)。
 
 | 快捷键 | 功能 |
 | --- | --- |
@@ -211,96 +236,18 @@ Windows 下即 `C:\Users\<用户名>\.zllcy-read-write\config.json`。文件为�
 
 ## 项目结构
 
-```
-pom.xml                           Maven 父工程（聚合 core 与 desktop）
-core/                             桌面端与 Android 端共用的纯 Java 核心（Java 17 字节码，不依赖 JavaFX / RichTextFX）
-├── build.gradle.kts              供后续 Android Gradle 工程直接复用同一份核心源码
-├── pom.xml
-└── src/main/java/com/zllcy/readwrite/
-    ├── AppVersion.java            版本号读取（由 Maven / Gradle 过滤 version.properties 写入）
-    ├── model/                     文档模型
-    │   ├── Document.java          路径、语言、编码、换行符、修改时间等文档状态
-    │   ├── Language.java          语言模式（PLAIN / JSON / LOG / MARKDOWN）
-    │   ├── EncodingType.java      编码枚举与自动检测（BOM / UTF-8 合法性 / NUL 检测）
-    │   └── LineEnding.java        CRLF / LF / CR
-    ├── io/
-    │   ├── TextFileIO.java        文件读取、编码解码、原子写入
-    │   ├── AppConfig.java       设置项与类型转换（依赖注入的 ConfigStore）
-    │   ├── JsonFileConfigStore.java  基于 config.json 的设置存储（临时文件 + 原子替换）
-    │   ├── ConfigStore.java     设置键值存储接口（平台无关）
-    │   └── AppDataPaths.java      应用数据目录布局（home / config.json）
-    ├── json/
-    │   ├── JsonFormatter.java     手写递归下降解析器：格式化 / 压缩 / 校验，保留键顺序
-    │   ├── JsonError.java         错误位置（行 / 列）与描述
-    │   └── JsonParseException.java
-    ├── syntax/
-    │   ├── HighlightSpan.java     与界面无关的高亮区间（start / end / 样式类）
-    │   ├── SyntaxHighlighter.java 语法高亮统一入口，按语言分派
-    │   ├── SpanWriter.java        高亮区间构建（保证连续覆盖全文）
-    │   ├── JsonHighlighter.java   JSON 词法高亮
-    │   ├── LogHighlighter.java    日志级别、时间戳、异常与堆栈高亮
-    │   └── MarkdownHighlighter.java  Markdown 源码高亮
-    ├── markdown/
-    │   ├── MarkdownBlock.java     块级 AST（标题、段落、代码块、引用、列表、分隔线、表格）
-    │   ├── MarkdownInline.java    行内 AST（文本、代码、强调、删除线、链接 / 图片、换行）
-    │   ├── MarkdownParser.java    块级解析（CommonMark / GFM 常用子集，与界面无关）
-    │   ├── MarkdownInlineParser.java  行内解析（转义、行内代码、链接、强调、自动链接等）
-    │   └── MarkdownEdits.java     Markdown 格式化编辑（包裹 / 取消标记、行级前缀切换、代码块 / 表格 / 分隔线插入）
-    ├── search/
-    │   └── SearchEngine.java      查找 / 替换引擎（字面量、正则、分组引用）
-    ├── text/
-    │   └── TextEdits.java         缩进 / 反缩进等纯文本编辑算法
-    └── util/
-        └── TextUtils.java         兼容 Android 低版本的 Java 11 String 工具方法
-core/src/main/resources/com/zllcy/readwrite/version.properties   版本号资源（构建时过滤）
-core/src/test/java/               核心层单元测试
+| 目录 | 职责 |
+| --- | --- |
+| [core](core/) | 文本处理、语法高亮、Markdown 解析、配置与存储 |
+| [core/library](core/src/main/java/com/zllcy/readwrite/library/) | 本地与 WebDAV 扫描、书目索引、EPUB 和 Kindle 格式解析 |
+| [desktop/ui](desktop/src/main/java/com/zllcy/readwrite/ui/) | JavaFX 编辑器、书架、阅读器、PDF 渲染与 WebP 图片解码 |
+| [desktop/resources](desktop/src/main/resources/) | 浅色与深色主题、应用图标 |
+| [package](package/) | Windows 打包脚本 |
+| [examples](examples/) | 可直接打开的示例文件 |
 
-desktop/                          JavaFX 21 桌面客户端
-├── pom.xml
-└── src/main/java/com/zllcy/readwrite/
-    ├── Launcher.java / ReadWriteApp.java   入口（Launcher 保证普通 classpath 下可启动）
-    ├── config/
-    │   └── AppPaths.java          桌面端数据目录（~/.zllcy-read-write，可用 -Dzllcy.home 覆盖）
-    ├── syntax/
-    │   └── RichTextFxStyleSpans.java       核心高亮区间 → RichTextFX StyleSpans 适配
-    ├── ui/
-        ├── MainWindow.java        主窗口：菜单、工具栏、标签页、文件操作与快捷键
-        ├── EditorView.java        基于 RichTextFX CodeArea 的编辑器视图
-        ├── FileAssociations.java  Windows 文件关联注册 / 取消（HKCU 注册表，含 UserChoiceLatest）
-        ├── FileAssociationDialog.java  文件关联设置对话框（勾选后缀）
-        ├── UserChoiceHash.java    Windows 11 24H2+ UserChoiceLatest 哈希计算
-        ├── EditorContainer.java   标签页容器：普通文档只显示编辑器，Markdown 文档支持仅编辑 / 分栏 / 仅预览
-        ├── MarkdownViewMode.java  Markdown 视图模式（仅编辑、编辑与预览、仅预览）
-        ├── MarkdownPreview.java   Markdown 阅读预览（AST → JavaFX 文本流 / 表格 / 列表 / 图片）
-        ├── FileSidebar.java       文件夹侧边栏
-        ├── WelcomePane.java       欢迎页与最近文件
-        ├── FindReplaceBar.java    查找 / 替换栏
-        ├── StatusBar.java         状态栏（位置、统计、JSON 校验、换行符、编码）
-        ├── Dialogs.java           跟随主题的对话框（提示、确认、输入）
-        ├── Theme.java             具体生效主题（浅色 / 深色）
-        ├── ThemePreference.java   主题偏好（浅色 / 深色 / 跟随系统）
-        ├── SystemTheme.java       读取 Windows 系统应用主题
-        ├── WindowAppearance.java  Windows 原生标题栏随主题着色（DWM）
-        ├── AppIcon.java           应用图标加载（窗口图标、界面展示）
-        └── Icons.java             SVG 图标
-desktop/src/main/resources/css/
-├── app.css                        布局与控件样式
-├── light.css                      浅色主题配色与语法着色
-└── dark.css                       深色主题配色与语法着色
-desktop/src/main/resources/com/zllcy/readwrite/ui/userchoice-tables.txt
-                                   UserChoiceLatest 哈希表数据
-desktop/src/main/resources/icons/
-├── zllcy-read-write.svg                 图标源文件（1024 视图，可无损缩放）
-├── zllcy-read-write-16.png ~ -512.png   各尺寸 PNG（窗口图标、欢迎页、关于对话框）
-└── zllcy-read-write.ico                 Windows 多尺寸 ICO（16 ~ 256）
-desktop/src/test/java/             桌面端适配层单元测试
+<details>
+<summary>架构与后续扩展</summary>
 
-examples/                          示例文件（sample.json / app.log / notes.txt / notes.md）
-docs/images/                       README 使用的应用图标与界面预览图
-package/                           Windows 打包脚本（package-windows.cmd / package-windows.ps1）
-```
-
-## 架构与后续扩展
 
 参考 `zllcy-music` 的分层方式，项目按平台拆分为「纯 Java 核心 + 桌面端」；后续 Android 版本将作为独立 Gradle 工程复用同一份 `core` 源码：
 
@@ -313,7 +260,11 @@ package/                           Windows 打包脚本（package-windows.cmd / 
 - **后续 Android 端**：将新增 `android/` 独立 Gradle 工程，通过 `include(":core")` 与 `project(":core").projectDir = file("../core")` 直接复用 `core` 源码（`core/build.gradle.kts` 已准备好，使用 jsoup 解析 EPUB 章节）；Android 应用包名计划为 `com.zllcy.readwrite.android`，`applicationId` 为 `com.zllcy.readwrite`，minSdk 26（`java.nio.file` 自 API 26 起可用）。
 - **Android 端开发注意事项**：`core` 与 Android 代码避免使用 `String.isBlank/strip/repeat/formatted` 等 Java 11+ 字符串 API 以及 `Path.of`、`Files.writeString` 等，改用 `com.zllcy.readwrite.util.TextUtils` 与 `Paths.get`；`List.of` / `Map.of` / `Set.of` 等可通过 core library desugaring 提供；修改 `core` 后请先运行根目录 `mvn test`，后续接入 Android 后再补充 Gradle 构建验证。
 
-## 设计说明
+</details>
+
+<details>
+<summary>设计说明</summary>
+
 
 - **文档内部统一使用 LF 换行**：读取时检测原始换行符（CRLF / LF / CR）并记录到 `Document`，保存时按状态栏选择的换行符写出，尽量保留原文件格式。
 - **JSON 解析器为手写实现**：不引入第三方 JSON 库，格式化时保留键顺序、重复键与数字 / 字符串字面量原样写法（如 `1.0e+10`、`-0`、`0.50` 以及 `中`、`\/` 等转义形式），只调整空白。
@@ -324,6 +275,8 @@ package/                           Windows 打包脚本（package-windows.cmd / 
   - 格式编辑算法放在 `core` 的 `MarkdownEdits`，返回“替换区间 + 新选区”；桌面端只对 `CodeArea` 做增量替换，保留撤销历史与光标位置，Android 端可复用同一操作生成编辑指令。
   - 安全与性能：预览不执行原始 HTML、不请求远程资源，远程图片显示为占位文本；本地图片与相对链接以当前文档所在目录为基准解析；文档超过 500,000 字符时暂停实时预览。
 - **大文件保护**：文本超过 500,000 字符时自动关闭实时语法高亮，保证编辑流畅。
+
+</details>
 
 ## 示例文件
 
