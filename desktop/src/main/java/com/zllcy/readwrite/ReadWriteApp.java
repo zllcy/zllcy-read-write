@@ -18,6 +18,7 @@ import javafx.stage.Stage;
 public final class ReadWriteApp extends Application {
     private AppConfig config;
     private MainWindow mainWindow;
+    private Thread openRequests;
 
     @Override
     public void start(Stage stage) {
@@ -50,10 +51,17 @@ public final class ReadWriteApp extends Application {
 
         stage.show();
         mainWindow.openStartupTargets(getParameters().getRaw());
+        openRequests = OpenRequests.listen(AppPaths.home(), paths -> Platform.runLater(() -> {
+            stage.setIconified(false);
+            stage.toFront();
+            stage.requestFocus();
+            mainWindow.openStartupTargets(paths);
+        }));
     }
 
     @Override
     public void stop() {
+        if (openRequests != null) openRequests.interrupt();
         if (mainWindow != null) {
             mainWindow.saveWindowState();
             mainWindow.shutdown();
