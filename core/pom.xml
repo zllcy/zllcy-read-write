@@ -14,7 +14,7 @@
   <artifactId>zllcy-read-write-core</artifactId>
   <packaging>jar</packaging>
   <name>zllcy-read-write-core</name>
-  <description>桌面端与 Android 端共用的纯 Java 核心：文档模型、编码 / 换行符、文件读写、JSON、查找替换、语法高亮区间、文本编辑与设置抽象</description>
+  <description>提供文件读写、编码检测、查找替换、语法高亮、JSON 处理、Markdown 解析、本地及 WebDAV 书源扫描与电子书正文提取。</description>
 
   <properties>
     <!-- 核心同时供桌面与 Android 使用，固定编译到 Java 17 字节码。 -->
@@ -22,6 +22,11 @@
   </properties>
 
   <dependencies>
+    <dependency>
+      <groupId>org.jsoup</groupId>
+      <artifactId>jsoup</artifactId>
+      <version>1.19.1</version>
+    </dependency>
     <dependency>
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>

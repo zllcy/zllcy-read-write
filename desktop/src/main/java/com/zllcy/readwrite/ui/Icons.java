@@ -71,8 +71,14 @@ public final class Icons {
                     "M10 10.02h5V21h-5zM17 21h3c1.1 0 2-.9 2-2v-9h-5v11zm3-18H5c-1.1 0-2 .9-2 2v3h19V5c0-1.1-.9-2-2-2zM3 19c0 1.1.9 2 2 2h3V10H3v9z"),
             Map.entry("horizontal-rule",
                     "M4 11h16v2H4z"),
+            Map.entry("history",
+                    "M12 2a10 10 0 1 1-10 10h2a8 8 0 1 0 2-5.3L9 10H2V3l2.6 2.4A10 10 0 0 1 12 2ZM11 7h2v4.6l3.6 2.2-1 1.7L11 13Z"),
+            Map.entry("cloud",
+                    "M7 20a6 6 0 0 1-1.2-11.9A7 7 0 0 1 19 10a5 5 0 0 1-1 10ZM7 18h11a3 3 0 0 0 0-6h-1v-1a5 5 0 0 0-9.9-1H7a4 4 0 0 0 0 8Z"),
+            Map.entry("sliders",
+                    "M2 5h4V3h3v6H6V7H2zM11 5h11v2H11zM2 11h12v2H2zM16 9h3v2h3v2h-3v2h-3zM2 17h6v-2h3v6H8v-2H2zM13 17h9v2h-9z"),
             Map.entry("bookshelf",
-                    "M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 10l-2.5-1.5L15 12V4h5v8z")
+                    "M2 4h4v14H2z M8 2h4v16H8z M13 5l4-1 4 13-4 1z M1 20h22v2H1z")
     );
 
     private Icons() {

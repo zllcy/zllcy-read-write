@@ -53,7 +53,7 @@ public final class WelcomePane extends StackPane {
         openFileButton.setOnAction(e -> onOpenFile.run());
         Button openFolderButton = actionButton("打开文件夹", "sidebar", null);
         openFolderButton.setOnAction(e -> onOpenFolder.run());
-        Button bookshelfButton = actionButton("书架", "bookshelf", null);
+        Button bookshelfButton = actionButton("书架", "bookshelf", "shelf-action");
         bookshelfButton.setOnAction(e -> onBookshelf.run());
         HBox actions = new HBox(10, newButton, openFileButton, openFolderButton, bookshelfButton);
         actions.setAlignment(Pos.CENTER);

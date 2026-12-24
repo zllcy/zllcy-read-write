@@ -6,6 +6,9 @@
 
 .root, .context-menu, .tooltip {
     -color-bg: #f5f6f8;
+    -shelf-ink: #19634f;
+    -shelf-tint: #dfeee8;
+    -shelf-track: #e8ebef;
     -color-surface: #ffffff;
     -color-surface-alt: #f0f2f5;
     -color-hover: #eaeef4;

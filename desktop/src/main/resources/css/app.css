@@ -498,6 +498,68 @@
 .editor-view {
     -fx-background-color: -color-editor-bg;
 }
+.reading, .reading .reading-body, .reading .reading-body .list-cell {
+    -fx-background-color: -reading-bg;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+.reading .reader-bar {
+    -fx-background-color: -color-surface;
+}
+.reading .reader-sidebar {
+    -fx-background-color: -color-surface;
+    -fx-border-color: transparent -color-border transparent transparent;
+    -fx-border-width: 0 1 0 0;
+}
+.reader-tabs {
+    -fx-padding: 3;
+    -fx-background-color: -color-surface-alt;
+    -fx-background-radius: 8;
+}
+.reader-tabs .toggle-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 6;
+    -fx-background-insets: 0;
+    -fx-text-fill: -color-text-2;
+    -fx-padding: 6 0;
+    -fx-cursor: hand;
+}
+.reader-tabs .toggle-button:hover {
+    -fx-background-color: -color-hover;
+}
+.reader-tabs .toggle-button:selected {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -color-accent;
+    -fx-font-weight: bold;
+}
+.reading .reader-outline, .reader-outline .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.reader-outline .list-cell:filled {
+    -fx-padding: 0 10;
+    -fx-background-insets: 2 0;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+.reader-outline .list-cell:filled:hover {
+    -fx-background-color: -color-hover;
+}
+.reader-outline .list-cell .outline-position {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 11px;
+}
+.reader-outline .list-cell:filled:selected {
+    -fx-background-color: -color-accent, -color-accent-soft;
+    -fx-background-insets: 2 0, 2 0 2 3;
+    -fx-background-radius: 6, 0 6 6 0;
+}
+.reader-outline .list-cell:filled:selected .label {
+    -fx-text-fill: -color-accent;
+}
+.reading .reading-body .list-cell .label {
+    -fx-text-fill: -reading-ink;
+}
 .editor-scroll {
     -fx-background-color: -color-editor-bg;
 }
@@ -599,6 +661,226 @@
 .welcome {
     -fx-background-color: -color-bg;
 }
+.scroll-pane.shelf-scroll,
+.scroll-pane.shelf-scroll:focused,
+.shelf-scroll > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+.shelf-scroll > .scroll-bar:vertical {
+    -fx-background-color: transparent;
+    -fx-pref-width: 10;
+}
+.shelf-scroll > .scroll-bar:vertical .thumb {
+    -fx-background-radius: 10;
+    -fx-background-insets: 3 2;
+}
+.shelf-scroll > .scroll-bar:vertical .increment-button,
+.shelf-scroll > .scroll-bar:vertical .decrement-button {
+    -fx-pref-width: 16;
+}
+.shelf-notice {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 12;
+    -fx-padding: 10 16;
+    -fx-effect: dropshadow(gaussian,rgba(0,0,0,.18),16,0,0,4);
+}
+.shelf-notice .button {
+    -fx-background-color: -shelf-tint;
+    -fx-border-color: transparent;
+    -fx-text-fill: -shelf-ink;
+    -fx-padding: 3 10;
+}
+.shelf-notice .button:hover {
+    -fx-border-color: -shelf-ink;
+}
+.shelf-notice.notice-busy .icon, .shelf-notice.notice-success .icon {
+    -fx-fill: -shelf-ink;
+}
+.shelf-notice.notice-error .icon {
+    -fx-fill: -color-danger;
+}
+.shelf-pager {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 12;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 12;
+    -fx-padding: 4;
+}
+.shelf-pager .button {
+    -fx-min-width: 32;
+    -fx-pref-height: 32;
+    -fx-padding: 0 8;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-text-2;
+}
+.shelf-pager .button:hover {
+    -fx-background-color: -shelf-tint;
+    -fx-text-fill: -shelf-ink;
+}
+.shelf-pager .button.current-page {
+    -fx-background-color: #216653;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+.shelf-pager .button:focused {
+    -fx-border-color: -shelf-ink;
+}
+.shelf-pager .label {
+    -fx-padding: 0 5;
+    -fx-text-fill: -color-text-3;
+}
+.shelf-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+.label.shelf-count {
+    -fx-background-color: -shelf-tint;
+    -fx-background-radius: 16;
+    -fx-padding: 3 10;
+    -fx-text-fill: -shelf-ink;
+    -fx-font-size: 12px;
+}
+.shelf-tabs {
+    -fx-alignment: center-left;
+    -fx-background-color: -shelf-track;
+    -fx-background-radius: 10;
+    -fx-padding: 4;
+}
+.shelf-tabs .toggle-button {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-background-radius: 7;
+    -fx-border-radius: 7;
+    -fx-border-color: transparent;
+    -fx-padding: 5 11;
+    -fx-pref-height: 32;
+    -fx-text-fill: -color-text-2;
+    -fx-graphic-text-gap: 7;
+    -fx-cursor: hand;
+}
+.shelf-tabs .toggle-button:hover {
+    -fx-background-color: -color-bg;
+}
+.shelf-tabs .toggle-button:selected {
+    -fx-background-color: -color-surface;
+    -fx-text-fill: -shelf-ink;
+    -fx-effect: dropshadow(gaussian,rgba(0,0,0,0.14),4,0,0,1);
+}
+.shelf-tabs .toggle-button:selected .icon {
+    -fx-fill: -shelf-ink;
+}
+.shelf-tabs .toggle-button:focused, .shelf-search .text-field:focused {
+    -fx-border-color: -shelf-ink;
+}
+.shelf-search .text-field {
+    -fx-pref-height: 40;
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: -color-border;
+    -fx-padding: 0 32 0 36;
+}
+.app-dialog.shelf-settings, .shelf-settings .scroll-pane, .shelf-settings .viewport {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-effect: null;
+}
+.shelf-settings .setting-section {
+    -fx-padding: 14 2;
+}
+.shelf-settings .separator:horizontal .line {
+    -fx-border-color: -color-border;
+    -fx-border-width: 1 0 0 0;
+    -fx-background-color: transparent;
+}
+.app-dialog.shelf-settings > .button-bar > .container {
+    -fx-spacing: 8;
+    -fx-padding: 12 8 0 0;
+}
+.shelf-settings .setting-section .button.setting-remove {
+    -fx-min-width: 32;
+}
+.shelf-settings .button {
+    -fx-effect: null;
+}
+.setting-section .setting-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 8;
+}
+.setting-title .icon {
+    -fx-fill: -shelf-ink;
+}
+.label.setting-note {
+    -fx-text-fill: -color-text-2;
+    -fx-font-size: 12px;
+}
+.setting-section .text-field, .setting-section .combo-box {
+    -fx-background-color: -color-surface;
+    -fx-background-insets: 0;
+    -fx-effect: null;
+    -fx-background-radius: 7;
+    -fx-border-color: -color-border;
+    -fx-border-radius: 7;
+    -fx-pref-height: 34;
+}
+.setting-section .combo-box .list-cell {
+    -fx-text-fill: -color-text;
+}
+.setting-section .text-field:focused, .setting-section .combo-box:focused {
+    -fx-border-color: -shelf-ink;
+}
+.setting-section .button.setting-link, .setting-section .button.setting-remove {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -shelf-ink;
+    -fx-padding: 5 8;
+    -fx-background-radius: 7;
+}
+.setting-section .button.setting-link:hover {
+    -fx-background-color: -shelf-tint;
+}
+.setting-section .button.setting-remove:hover .icon {
+    -fx-fill: -color-danger;
+}
+.button.shelf-command {
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-pref-height: 36;
+    -fx-graphic-text-gap: 7;
+    -fx-padding: 0 14;
+}
+.button.shelf-command:hover {
+    -fx-background-color: -shelf-tint;
+    -fx-border-color: -shelf-ink;
+}
+.button.shelf-refresh {
+    -fx-background-color: #216653;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+}
+.button.shelf-refresh .icon {
+    -fx-fill: white;
+}
+.button.shelf-refresh:hover {
+    -fx-background-color: #287963;
+    -fx-border-color: transparent;
+}
+.button.shelf-refresh:pressed {
+    -fx-background-color: #184d40;
+}
+.button.shelf-command:focused {
+    -fx-border-color: -shelf-ink;
+}
 .welcome-scroll {
     -fx-background-color: transparent;
     -fx-background-insets: 0;
@@ -657,6 +939,44 @@
 }
 .welcome-actions .button.primary .icon {
     -fx-fill: -color-on-accent;
+}
+.toolbar-row {
+    -fx-alignment: center-left;
+    -fx-spacing: 2;
+    -fx-padding: 0 12 0 0;
+}
+.toolbar-row > .button.tool-button {
+    -fx-min-height: 28;
+    -fx-pref-height: 28;
+    -fx-padding: 3 8;
+    -fx-graphic-text-gap: 6;
+    -fx-cursor: hand;
+}
+.toolbar-row > .separator:vertical {
+    -fx-padding: 0 6;
+}
+.toolbar-row > .separator:vertical .line {
+    -fx-border-color: transparent transparent transparent -color-border;
+    -fx-border-width: 0 0 0 1;
+}
+.button.shelf-action {
+    -fx-background-color: #216653;
+    -fx-border-color: transparent;
+    -fx-text-fill: #fffaf0;
+    -fx-font-weight: bold;
+    -fx-graphic-text-gap: 8;
+}
+.button.shelf-action .icon {
+    -fx-fill: #ffe1a3;
+}
+.button.shelf-action:hover {
+    -fx-background-color: #287963;
+}
+.button.shelf-action:pressed {
+    -fx-background-color: #184d40;
+}
+.button.shelf-action:focused {
+    -fx-border-color: #d6ad60;
 }
 .section-title {
     -fx-text-fill: -color-text-2;

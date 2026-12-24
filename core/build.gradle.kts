@@ -24,6 +24,7 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 dependencies {
+    implementation("org.jsoup:jsoup:1.19.1")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
 }
 

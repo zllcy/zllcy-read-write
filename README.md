@@ -59,7 +59,18 @@ ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** �
 - **浅色 / 深色 / 跟随系统主题**：**视图 → 主题** 可选择浅色、深色或跟随系统（跟随 Windows 系统应用主题自动切换）；切换时界面（菜单、弹窗、对话框、提示）与 Windows 原生标题栏同步换色。
 - **Windows 文件关联**：在 **工具 → 文件关联（勾选后缀）…** 中勾选需要关联的后缀并点击“关联所选”，关联后双击文件直接以 ZLLCY READ WRITE 打开（详见下方“文件关联（Windows）”）。
 - **应用图标**：图标为“摊开的书本 + 铅笔”，书本代表阅读、铅笔代表书写，体现读写中心的定位；显示在窗口标题栏、任务栏、欢迎页与“关于”对话框，并提供 SVG 源文件、多尺寸 PNG 与 Windows ICO（`desktop/src/main/resources/icons/`）。
-- **书架入口**：欢迎页与菜单栏已预留 **书架** 按钮 / 菜单，后续接入独立书架页面；当前点击显示“敬请期待”提示。
+
+### 书架与阅读
+
+从欢迎页或工具栏打开 **书架 → 刮削设置**。本地目录可用“添加目录”逐个选择，也可以每行输入一个路径。WebDAV 支持同一服务地址和账号下的多个根目录，每行一个，留空扫描服务根目录。建议使用 HTTPS。旧版 Windows DPAPI 配置仍可读取。重新保存书源后，密码将以明文保存在本机的 `bookshelf.properties` 中，请勿分享该文件。
+
+“仅保存”写入配置，“保存并刮削”还会立即递归扫描并合并书源。重启后首次打开书架时自动扫描已配置的书源。重叠路径只收录一次。移除对应行可移除本地目录，清空服务地址并保存可停用 WebDAV 并清除保存的密码。原文件和阅读记录都会保留。书源设置和阅读进度保存在应用数据目录的 `bookshelf.properties`。
+
+- 书架只收录 **TXT、EPUB、MOBI、PDF、AZW3**。支持按来源筛选、搜索、最近阅读和续读。仅在书架点开 TXT 时使用只读阅读器，其他入口仍使用文本编辑器。
+- 本地 EPUB 读取书名、作者、内嵌封面并按章节顺序提取正文。WebDAV 优先使用同目录同名的 JPG、JPEG 或 PNG（上限 8 MB）。没有同名图片时，使用 HTTP Range 分段读取 EPUB、MOBI、AZW3 或 PDF 封面，TXT 仅使用同名图片。服务器忽略 Range 时会临时接收完整文件，打开正文仍需单独下载。
+- WebDAV 缩略图保存在应用数据目录的 `covers/webdav`。重新刮削会枚举目录，比较书籍和封面图的 ETag、修改时间及大小，复用未变化的封面。服务器缺少 ETag 和修改时间时，缓存 24 小时后在下次扫描时重新检查。
+- 阅读器支持连续滚动和按屏翻页。点击左右边缘或按方向键、Page Up / Page Down 翻页，点击中间隐藏或恢复工具栏，F11 切换全屏。拖动进度条定位，点击右下角进度输入页码或百分比。目录侧栏可查看书签，Ctrl+F 搜索正文（PDF 搜索目录）。
+- PDF 保留原版页面，缩放时切换到滚动模式。EPUB 支持章节标题、代码块和内嵌位图。文字阅读可调整字号、行距、版心和纸张颜色。TXT、MOBI、AZW3 正文及 EPUB 解析的章节上限为 32 MB。MOBI 和 AZW3 支持无加密、未压缩或 PalmDOC 压缩的正文，不支持 HUFF/CDIC、DRM 和复杂版式还原。
 - **设置持久化**：自动保存到用户目录下的 JSON 文件 `~/.zllcy-read-write/config.json`（Windows 为 `%USERPROFILE%\.zllcy-read-write\config.json`，可通过 `-Dzllcy.home=<目录>` 覆盖）：主题、字体大小、窗口大小与最大化状态、侧边栏状态、最近文件、JSON 缩进、行号 / 自动换行等。
 
 ### 文件关联（Windows）
@@ -303,7 +314,7 @@ package/                           Windows 打包脚本（package-windows.cmd / 
   - 平台能力隔离：Windows 文件关联依赖 JNA 读写 `HKCU` 注册表并计算 `UserChoiceLatest` 哈希，因此只放在 `desktop` 模块；`core` 不依赖 JNA，可继续直接复用到 Android。
   - `AppVersion`：版本号唯一来源为根 `pom.xml` 的 `<version>`，Maven（及 Gradle）构建时过滤写入 `core` 的 `version.properties`。
 - **`desktop`（`zllcy-read-write-desktop`）**：JavaFX 21 桌面客户端与平台实现，负责界面、主题、图标、窗口交互，以及 `AppPaths`、`RichTextFxStyleSpans` 等桌面适配。
-- **后续 Android 端**：将新增 `android/` 独立 Gradle 工程，通过 `include(":core")` 与 `project(":core").projectDir = file("../core")` 直接复用 `core` 源码（`core/build.gradle.kts` 已准备好，无第三方编译依赖）；Android 应用包名计划为 `com.zllcy.readwrite.android`，`applicationId` 为 `com.zllcy.readwrite`，minSdk 26（`java.nio.file` 自 API 26 起可用）。
+- **后续 Android 端**：将新增 `android/` 独立 Gradle 工程，通过 `include(":core")` 与 `project(":core").projectDir = file("../core")` 直接复用 `core` 源码（`core/build.gradle.kts` 已准备好，使用 jsoup 解析 EPUB 章节）；Android 应用包名计划为 `com.zllcy.readwrite.android`，`applicationId` 为 `com.zllcy.readwrite`，minSdk 26（`java.nio.file` 自 API 26 起可用）。
 - **Android 端开发注意事项**：`core` 与 Android 代码避免使用 `String.isBlank/strip/repeat/formatted` 等 Java 11+ 字符串 API 以及 `Path.of`、`Files.writeString` 等，改用 `com.zllcy.readwrite.util.TextUtils` 与 `Paths.get`；`List.of` / `Map.of` / `Set.of` 等可通过 core library desugaring 提供；修改 `core` 后请先运行根目录 `mvn test`，后续接入 Android 后再补充 Gradle 构建验证。
 
 ## 设计说明
@@ -329,7 +340,6 @@ package/                           Windows 打包脚本（package-windows.cmd / 
 
 ## 后续计划
 
-- 书架页面：接入欢迎页与菜单栏预留的书架入口，支持书籍 / 文档管理与阅读
 - Markdown 增强：代码块语言着色、目录大纲、导出 HTML / PDF
 - 更多语言模式的语法高亮（XML、YAML、INI、Properties 等）
 - 正则替换预览、按文件类型记忆缩进等编辑增强

@@ -43,7 +43,6 @@ import javafx.scene.input.TransferMode;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
-import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
@@ -255,19 +254,33 @@ public final class MainWindow {
     private void buildMenus() {
         menuBar.getStyleClass().add("main-menu-bar");
         menuBar.getMenus().addAll(buildFileMenu(), buildEditMenu(), buildSearchMenu(),
-                buildFormatMenu(), buildViewMenu(), buildBookshelfMenu(),
+                buildFormatMenu(), buildViewMenu(),
                 buildToolsMenu(), buildHelpMenu());
     }
 
-    private Menu buildBookshelfMenu() {
-        Menu bookshelfMenu = new Menu("书架");
-        MenuItem openBookshelfItem = item("打开书架", null, this::openBookshelf);
-        bookshelfMenu.getItems().add(openBookshelfItem);
-        return bookshelfMenu;
+    private HBox buildToolbarRow() {
+        Button shelf = toolButton("bookshelf", "打开书架", this::openBookshelf);
+        shelf.setText("书架");
+        shelf.getStyleClass().add("menu-shelf");
+        shelf.setMinWidth(Button.USE_PREF_SIZE);
+        tbSidebar = toolButton("sidebar", "显示/隐藏侧边栏 (Ctrl+B)",
+                () -> applySidebarVisibility(!sidebarVisible, true));
+        tbTheme = toolButton("moon", "切换主题", this::toggleTheme);
+        Separator divider = new Separator(Orientation.VERTICAL);
+        divider.setMaxHeight(16);
+        toolBar.setMinWidth(0);
+        toolBar.setMaxWidth(Double.MAX_VALUE);
+        HBox.setHgrow(toolBar, Priority.ALWAYS);
+        HBox row = new HBox(toolBar, tbSidebar, tbTheme, divider, shelf);
+        row.getStyleClass().add("toolbar-row");
+        return row;
     }
 
+    private Bookshelf bookshelf;
+
     private void openBookshelf() {
-        Dialogs.info(stage, theme, "书架", "敬请期待", "书架功能正在开发中，敬请期待。");
+        if (bookshelf == null) bookshelf = new Bookshelf(stage, theme);
+        bookshelf.show();
     }
 
     private Menu buildFileMenu() {
@@ -459,19 +472,11 @@ public final class MainWindow {
         tbFind = toolButton("search", "查找 (Ctrl+F)", () -> showFind(false));
         tbReplace = toolButton("replace", "替换 (Ctrl+H)", () -> showFind(true));
         tbJson = toolButton("braces", "格式化 JSON (Ctrl+Shift+F)", this::formatJson);
-        tbSidebar = toolButton("sidebar", "显示/隐藏侧边栏 (Ctrl+B)",
-                () -> applySidebarVisibility(!sidebarVisible, true));
-        tbTheme = toolButton("moon", "切换主题", this::toggleTheme);
-
-        Region spacer = new Region();
-        HBox.setHgrow(spacer, Priority.ALWAYS);
-        spacer.setMinWidth(12);
 
         toolBar.getStyleClass().add("main-toolbar");
         toolBar.setFocusTraversable(false);
         toolBar.getItems().addAll(tbNew, tbOpen, tbSave, new Separator(Orientation.VERTICAL),
-                tbFind, tbReplace, new Separator(Orientation.VERTICAL), tbJson,
-                spacer, tbSidebar, tbTheme);
+                tbFind, tbReplace, new Separator(Orientation.VERTICAL), tbJson);
     }
 
     private Button toolButton(String iconName, String tooltip, Runnable action) {
@@ -583,7 +588,7 @@ public final class MainWindow {
         centerSplit.setMinSize(0, 0);
         centerSplit.getItems().setAll(editorArea);
 
-        VBox topArea = new VBox(menuBar, toolBar, markdownToolBar);
+        VBox topArea = new VBox(menuBar, buildToolbarRow(), markdownToolBar);
         topArea.getStyleClass().add("top-area");
 
         root.setTop(topArea);
@@ -1827,6 +1832,7 @@ public final class MainWindow {
             Theme.apply(scene, theme);
         }
         forEachView(view -> view.setTheme(theme));
+        if (bookshelf != null) bookshelf.setTheme(theme);
         applyWindowAppearance();
         updateThemeUi();
     }

@@ -14,9 +14,24 @@
   <artifactId>zllcy-read-write-desktop</artifactId>
   <packaging>jar</packaging>
   <name>zllcy-read-write-desktop</name>
-  <description>ZLLCY READ WRITE - JavaFX 桌面客户端</description>
+  <description>基于 JavaFX 和 RichTextFX 的桌面客户端，提供多标签编辑、Markdown 实时预览、书架管理、分页阅读、主题切换和 Windows 文件关联。</description>
 
   <dependencies>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-compress</artifactId>
+      <version>1.28.0</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.pdfbox</groupId>
+      <artifactId>jbig2-imageio</artifactId>
+      <version>3.0.4</version>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.pdfbox</groupId>
+      <artifactId>pdfbox</artifactId>
+      <version>3.0.6</version>
+    </dependency>
     <dependency>
       <groupId>com.zllcy</groupId>
       <artifactId>zllcy-read-write-core</artifactId>
