@@ -6,7 +6,7 @@
 
 <p align="center">
   文本阅读与处理，一个就够了<br>
-  轻量级本地文本中心 · TXT / JSON / LOG / Markdown 阅读、编辑、格式化与实时预览
+  文本编辑 · Markdown 实时预览 · 本地与 WebDAV 书架 · 多格式电子书阅读
 </p>
 
 <p align="center">
@@ -20,13 +20,9 @@ ZLLCY READ WRITE（ZLLCY 读写中心）是一款基于 **JDK 21 + JavaFX 21** �
 
 ## 界面预览
 
-<p align="center">
-  <a href="docs/images/preview.png">
-    <img src="docs/images/preview.png" width="100%" alt="ZLLCY READ WRITE 桌面端首页">
-  </a>
-</p>
+[![主窗口](docs/images/main-window.png)](docs/images/main-window.png)
 
-<p align="center"><sub>桌面端首页（浅色主题）：新建 / 打开文件与最近打开记录；点击图片可查看大图</sub></p>
+[![书架](docs/images/bookshelf.png)](docs/images/bookshelf.png)
 
 ## 功能特性
 

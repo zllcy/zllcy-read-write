@@ -96,7 +96,7 @@ final class BookCovers {
         try {
             byte[] bytes=client.coverImage(book);
             if(bytes!=null) {
-                var cover=new Image(new ByteArrayInputStream(bytes),276,376,true,true);
+                var cover=BookImages.read(new ByteArrayInputStream(bytes),276,376);
                 if(!cover.isError()) return cover;
             }
         } catch(IOException ex) {
@@ -116,7 +116,7 @@ final class BookCovers {
                         String path=BookText.epubCover(name->zipEntry(zip,name,4*1024*1024));
                         if(path==null) yield null;
                         byte[] data=zipEntry(zip,path,16*1024*1024);
-                        yield new Image(new ByteArrayInputStream(data),276,376,true,true);
+                        yield BookImages.read(new ByteArrayInputStream(data),276,376);
                     }
                 }
                 case "azw3","mobi" -> kindle(input);
@@ -147,7 +147,7 @@ final class BookCovers {
                 var connection=URI.create(book.cover()).toURL().openConnection();
                 connection.setUseCaches(false);
                 try (var in=connection.getInputStream()) {
-                    yield new Image(in,276,376,true,true);
+                    yield BookImages.read(in,276,376);
                 }
             }
             default -> null;

@@ -609,7 +609,7 @@ final class ReadingPane extends BorderPane {
             var entry=zip.getEntry(doc.blocks().get(index).image());
             if(entry==null || entry.getSize()>16*1024*1024) return null;
             try(var in=zip.getInputStream(entry)) {
-                Image image=new Image(in,1500,1800,true,true);
+                Image image=BookImages.read(in,1500,1800);
                 return image.isError()?null:image;
             }
         }
