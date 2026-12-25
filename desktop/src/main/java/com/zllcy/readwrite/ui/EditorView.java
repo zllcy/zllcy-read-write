@@ -17,7 +17,11 @@ import javafx.scene.Node;
 import javafx.scene.control.IndexRange;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane.ScrollBarPolicy;
+import javafx.scene.input.Clipboard;
+import javafx.scene.input.ClipboardContent;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.StackPane;
@@ -54,7 +58,7 @@ public final class EditorView extends StackPane {
 
     public EditorView(Document document, String initialText, AppConfig config, Theme theme) {
         this.document = document;
-        this.area = new CodeArea();
+        this.area = new FileCodeArea();
         this.scrollPane = new VirtualizedScrollPane<>(area);
         scrollPane.setVbarPolicy(ScrollBarPolicy.AS_NEEDED);
 
@@ -256,6 +260,47 @@ public final class EditorView extends StackPane {
             return String.format("%" + width + "d", paragraphIndex + 1);
         }, area.lengthProperty()));
         return label;
+    }
+
+    // 文件只保存纯文本，菜单和快捷键共用同一套剪贴板操作。
+    static final class FileCodeArea extends CodeArea {
+        private static final KeyCombination COPY = new KeyCodeCombination(KeyCode.C, KeyCombination.SHORTCUT_DOWN);
+        private static final KeyCombination PASTE = new KeyCodeCombination(KeyCode.V, KeyCombination.SHORTCUT_DOWN);
+
+        FileCodeArea() {
+            addEventFilter(KeyEvent.KEY_PRESSED, event -> {
+                if (COPY.match(event)) {
+                    event.consume();
+                    copy();
+                } else if (PASTE.match(event)) {
+                    event.consume();
+                    paste();
+                }
+            });
+        }
+
+        @Override
+        public void copy() {
+            String text = getSelectedText();
+            if (text.isEmpty()) {
+                return;
+            }
+            ClipboardContent content = new ClipboardContent();
+            content.putString(text);
+            Clipboard.getSystemClipboard().setContent(content);
+        }
+
+        @Override
+        public void paste() {
+            if (!isEditable()) {
+                return;
+            }
+            String text = Clipboard.getSystemClipboard().getString();
+            if (text != null && !text.isEmpty()) {
+                replaceSelection(text.replace("\r\n", "\n").replace('\r', '\n'));
+                requestFollowCaret();
+            }
+        }
     }
 
     private void installTabIndentHandler() {
